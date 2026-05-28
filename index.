@@ -1,0 +1,2907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EEE Mastery Roadmap</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo-text">⚡ EEE Mastery</div>
+      <div class="logo-sub">4-Year Complete Roadmap</div>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="🔍 Search topics..." oninput="searchTopics()" />
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+
+      <div class="nav-section">OVERVIEW</div>
+      <div class="nav-item active" onclick="showPage('home')">
+        <span>🏠</span> Home Dashboard
+      </div>
+      <div class="nav-item" onclick="showPage('vision')">
+        <span>🎯</span> Master Vision
+      </div>
+      <div class="nav-item" onclick="showPage('tools')">
+        <span>🛠️</span> Tools Setup
+      </div>
+
+      <div class="nav-section">YEAR 1 — FOUNDATION</div>
+      <div class="nav-item" onclick="showPage('sem1')">
+        <span>📘</span> Semester 1
+        <span class="badge">Month 1-6</span>
+      </div>
+      <div class="nav-item" onclick="showPage('sem2')">
+        <span>📗</span> Semester 2
+        <span class="badge">Month 7-12</span>
+      </div>
+
+      <div class="nav-section">YEAR 2 — CORE EEE</div>
+      <div class="nav-item" onclick="showPage('sem3')">
+        <span>📙</span> Semester 3
+        <span class="badge">Month 13-18</span>
+      </div>
+      <div class="nav-item" onclick="showPage('sem4')">
+        <span>📕</span> Semester 4
+        <span class="badge">Month 19-24</span>
+      </div>
+
+      <div class="nav-section">YEAR 3 — ADVANCED</div>
+      <div class="nav-item" onclick="showPage('sem5')">
+        <span>🔵</span> Semester 5
+        <span class="badge">Month 25-30</span>
+      </div>
+      <div class="nav-item" onclick="showPage('sem6')">
+        <span>🟣</span> Semester 6
+        <span class="badge">Month 31-36</span>
+      </div>
+
+      <div class="nav-section">YEAR 4 — MASTERY</div>
+      <div class="nav-item" onclick="showPage('sem7')">
+        <span>🟠</span> Semester 7
+        <span class="badge">Month 37-42</span>
+      </div>
+      <div class="nav-item" onclick="showPage('sem8')">
+        <span>🔴</span> Semester 8
+        <span class="badge">Month 43-48</span>
+      </div>
+
+      <div class="nav-section">DEEP DIVE TRACKS</div>
+      <div class="nav-item" onclick="showPage('embedded')">
+        <span>🤖</span> Embedded Systems
+        <span class="badge new">Full</span>
+      </div>
+      <div class="nav-item" onclick="showPage('vlsi')">
+        <span>💾</span> VLSI Design
+        <span class="badge new">Full</span>
+      </div>
+      <div class="nav-item" onclick="showPage('iot')">
+        <span>🌐</span> IoT Systems
+      </div>
+      <div class="nav-item" onclick="showPage('ev')">
+        <span>🚗</span> Electric Vehicles
+      </div>
+      <div class="nav-item" onclick="showPage('power')">
+        <span>⚡</span> Power Electronics
+      </div>
+      <div class="nav-item" onclick="showPage('renewable')">
+        <span>🌱</span> Renewable Energy
+      </div>
+
+      <div class="nav-section">DAILY PLANNER</div>
+      <div class="nav-item" onclick="showPage('week1')">
+        <span>📅</span> Week 1 Day-by-Day
+      </div>
+      <div class="nav-item" onclick="showPage('week2')">
+        <span>📅</span> Week 2 Day-by-Day
+      </div>
+      <div class="nav-item" onclick="showPage('week3')">
+        <span>📅</span> Week 3 Day-by-Day
+      </div>
+      <div class="nav-item" onclick="showPage('dailytemplate')">
+        <span>🗓️</span> Daily Template
+      </div>
+
+      <div class="nav-section">PROJECTS</div>
+      <div class="nav-item" onclick="showPage('projects')">
+        <span>🔨</span> Project Roadmap
+      </div>
+      <div class="nav-item" onclick="showPage('miniprojects')">
+        <span>⚙️</span> Mini Projects
+      </div>
+      <div class="nav-item" onclick="showPage('advprojects')">
+        <span>🚀</span> Advanced Projects
+      </div>
+
+      <div class="nav-section">CAREER & PREP</div>
+      <div class="nav-item" onclick="showPage('placement')">
+        <span>💼</span> Placement Prep
+      </div>
+      <div class="nav-item" onclick="showPage('gate')">
+        <span>📝</span> GATE Preparation
+      </div>
+      <div class="nav-item" onclick="showPage('interview')">
+        <span>🎤</span> Interview Guide
+      </div>
+      <div class="nav-item" onclick="showPage('resume')">
+        <span>📄</span> Resume & LinkedIn
+      </div>
+      <div class="nav-item" onclick="showPage('internship')">
+        <span>🏢</span> Internship Guide
+      </div>
+
+      <div class="nav-section">PRODUCTIVITY</div>
+      <div class="nav-item" onclick="showPage('habits')">
+        <span>✅</span> Habit Tracker
+      </div>
+      <div class="nav-item" onclick="showPage('resources')">
+        <span>📚</span> Master Resources
+      </div>
+      <div class="nav-item" onclick="showPage('community')">
+        <span>👥</span> Communities
+      </div>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="progress-label">Overall Progress</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="overallProgress" style="width:5%"></div>
+      </div>
+      <div class="progress-text" id="progressText">5% Complete</div>
+    </div>
+  </aside>
+
+  <!-- TOGGLE BUTTON -->
+  <button class="toggle-btn" id="toggleBtn" onclick="toggleSidebar()">☰</button>
+
+  <!-- MAIN CONTENT -->
+  <main id="mainContent">
+
+    <!-- HOME PAGE -->
+    <div class="page active" id="page-home">
+      <div class="page-header">
+        <h1>⚡ EEE Mastery Roadmap</h1>
+        <p>Your complete 4-year journey from beginner to industry-ready engineer</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card" style="border-color:#7c3aed">
+          <div class="stat-icon">📚</div>
+          <div class="stat-num">48</div>
+          <div class="stat-label">Months of Content</div>
+        </div>
+        <div class="stat-card" style="border-color:#06b6d4">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-num">25+</div>
+          <div class="stat-label">Core Subjects</div>
+        </div>
+        <div class="stat-card" style="border-color:#10b981">
+          <div class="stat-icon">🔨</div>
+          <div class="stat-num">50+</div>
+          <div class="stat-label">Projects</div>
+        </div>
+        <div class="stat-card" style="border-color:#f59e0b">
+          <div class="stat-icon">⏱️</div>
+          <div class="stat-num">3hrs</div>
+          <div class="stat-label">Daily Study</div>
+        </div>
+      </div>
+
+      <div class="section-title">🗺️ Your Learning Journey</div>
+      <div class="phase-grid">
+        <div class="phase-card" onclick="showPage('sem1')" style="--c:#7c3aed">
+          <div class="phase-icon">🌱</div>
+          <div class="phase-name">Phase 1</div>
+          <div class="phase-desc">Foundation<br><small>Month 1–6</small></div>
+          <div class="phase-topics">Math · Circuits · C Programming · Basic Electronics</div>
+          <div class="phase-arrow">→</div>
+        </div>
+        <div class="phase-card" onclick="showPage('sem3')" style="--c:#06b6d4">
+          <div class="phase-icon">⚡</div>
+          <div class="phase-name">Phase 2</div>
+          <div class="phase-desc">Core EEE<br><small>Month 7–18</small></div>
+          <div class="phase-topics">Machines · Signals · Power Systems · Electronics</div>
+          <div class="phase-arrow">→</div>
+        </div>
+        <div class="phase-card" onclick="showPage('sem5')" style="--c:#10b981">
+          <div class="phase-icon">🔬</div>
+          <div class="phase-name">Phase 3</div>
+          <div class="phase-desc">Advanced<br><small>Month 19–30</small></div>
+          <div class="phase-topics">Control · DSP · Power Electronics · EMF</div>
+          <div class="phase-arrow">→</div>
+        </div>
+        <div class="phase-card" onclick="showPage('embedded')" style="--c:#f59e0b">
+          <div class="phase-icon">🤖</div>
+          <div class="phase-name">Phase 4</div>
+          <div class="phase-desc">Specialization<br><small>Month 31–42</small></div>
+          <div class="phase-topics">Embedded · VLSI · IoT · EV · Automation</div>
+          <div class="phase-arrow">→</div>
+        </div>
+        <div class="phase-card" onclick="showPage('placement')" style="--c:#ef4444">
+          <div class="phase-icon">🚀</div>
+          <div class="phase-name">Phase 5</div>
+          <div class="phase-desc">Career Ready<br><small>Month 43–48</small></div>
+          <div class="phase-topics">Placement · GATE · Research · Industry Projects</div>
+          <div class="phase-arrow">→</div>
+        </div>
+      </div>
+
+      <div class="section-title">📅 Today's Study Plan</div>
+      <div class="today-card">
+        <div class="today-header">
+          <span id="todayDate"></span>
+          <span class="today-badge">Day 1 — Foundation Week</span>
+        </div>
+        <div class="time-blocks">
+          <div class="time-block" style="--c:#7c3aed">
+            <div class="time-label">⏰ Hour 1 (0–60 min)</div>
+            <div class="time-title">Theory — Number Systems & Basic Math</div>
+            <div class="time-desc">Review integers, fractions, algebra basics. Build math intuition for circuits.</div>
+          </div>
+          <div class="time-block" style="--c:#06b6d4">
+            <div class="time-label">⏰ Hour 2 (60–120 min)</div>
+            <div class="time-title">Practice — 20 Algebra Problems</div>
+            <div class="time-desc">Solve equations, simplify expressions. Focus on accuracy over speed.</div>
+          </div>
+          <div class="time-block" style="--c:#10b981">
+            <div class="time-label">⏰ Hour 3 (120–180 min)</div>
+            <div class="time-title">Implementation — Setup Tools</div>
+            <div class="time-desc">Install VS Code, LTspice, MATLAB. Create GitHub account. Setup workspace.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">⚡ Quick Access — Deep Dive Tracks</div>
+      <div class="quick-grid">
+        <div class="quick-card" onclick="showPage('embedded')">
+          <span>🤖</span>
+          <div>Embedded Systems</div>
+          <small>C → Arduino → ESP32 → STM32 → RTOS</small>
+        </div>
+        <div class="quick-card" onclick="showPage('vlsi')">
+          <span>💾</span>
+          <div>VLSI Design</div>
+          <small>Digital → Verilog → FPGA → ASIC</small>
+        </div>
+        <div class="quick-card" onclick="showPage('ev')">
+          <span>🚗</span>
+          <div>Electric Vehicles</div>
+          <small>BMS → Motor Drives → Charging</small>
+        </div>
+        <div class="quick-card" onclick="showPage('gate')">
+          <span>📝</span>
+          <div>GATE Prep</div>
+          <small>Subject-wise strategy + PYQs</small>
+        </div>
+        <div class="quick-card" onclick="showPage('projects')">
+          <span>🔨</span>
+          <div>Projects</div>
+          <small>Mini → Intermediate → Advanced</small>
+        </div>
+        <div class="quick-card" onclick="showPage('resources')">
+          <span>📚</span>
+          <div>Resources</div>
+          <small>Books · Videos · Tools · Repos</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- MASTER VISION PAGE -->
+    <div class="page" id="page-vision">
+      <div class="page-header">
+        <h1>🎯 Master Vision & Learning System</h1>
+        <p>Understanding the complete strategy before you begin</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-title" style="color:#7c3aed">🧠 The 5-Layer Learning Model</div>
+          <div class="layer-list">
+            <div class="layer-item" style="--w:95%;--c:#7c3aed">
+              <span>Layer 5 — MASTERY</span><span>Create · Teach · Research</span>
+            </div>
+            <div class="layer-item" style="--w:80%;--c:#06b6d4">
+              <span>Layer 4 — APPLICATION</span><span>Projects · Industry</span>
+            </div>
+            <div class="layer-item" style="--w:65%;--c:#10b981">
+              <span>Layer 3 — ANALYSIS</span><span>Problem Solving · Design</span>
+            </div>
+            <div class="layer-item" style="--w:50%;--c:#f59e0b">
+              <span>Layer 2 — UNDERSTANDING</span><span>Concepts · Derivations</span>
+            </div>
+            <div class="layer-item" style="--w:35%;--c:#ef4444">
+              <span>Layer 1 — AWARENESS</span><span>Basics · Definitions</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-title" style="color:#06b6d4">⏱️ Daily 3-Hour Formula</div>
+          <div class="formula-block">
+            <div class="formula-row" style="background:rgba(124,58,237,0.15)">
+              <span class="formula-time">Hour 1</span>
+              <div>
+                <div class="formula-main">Theory + Concept Building</div>
+                <div class="formula-sub">0–20 min: Revise yesterday · 20–50 min: New concept · 50–60 min: Notes</div>
+              </div>
+            </div>
+            <div class="formula-row" style="background:rgba(6,182,212,0.15)">
+              <span class="formula-time">Hour 2</span>
+              <div>
+                <div class="formula-main">Practice + Problem Solving</div>
+                <div class="formula-sub">60–90 min: Solved examples · 90–120 min: New problems</div>
+              </div>
+            </div>
+            <div class="formula-row" style="background:rgba(16,185,129,0.15)">
+              <span class="formula-time">Hour 3</span>
+              <div>
+                <div class="formula-main">Implementation + Revision</div>
+                <div class="formula-sub">120–150 min: Simulation/Code · 150–180 min: Quiz + Review</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">📐 Spaced Repetition System</div>
+      <div class="spaced-grid">
+        <div class="spaced-card" style="--c:#7c3aed">
+          <div class="spaced-day">Day 1</div>
+          <div class="spaced-action">Learn New Topic</div>
+        </div>
+        <div class="spaced-arrow">→</div>
+        <div class="spaced-card" style="--c:#06b6d4">
+          <div class="spaced-day">Day 2</div>
+          <div class="spaced-action">Quick Revision (10 min)</div>
+        </div>
+        <div class="spaced-arrow">→</div>
+        <div class="spaced-card" style="--c:#10b981">
+          <div class="spaced-day">Day 7</div>
+          <div class="spaced-action">Weekly Review</div>
+        </div>
+        <div class="spaced-arrow">→</div>
+        <div class="spaced-card" style="--c:#f59e0b">
+          <div class="spaced-day">Day 30</div>
+          <div class="spaced-action">Monthly Revision</div>
+        </div>
+        <div class="spaced-arrow">→</div>
+        <div class="spaced-card" style="--c:#ef4444">
+          <div class="spaced-day">Day 90</div>
+          <div class="spaced-action">Quarterly Test</div>
+        </div>
+      </div>
+
+      <div class="section-title">🎯 Goals & Milestones</div>
+      <div class="milestone-list">
+        <div class="milestone-item">
+          <div class="milestone-dot" style="background:#7c3aed"></div>
+          <div class="milestone-content">
+            <div class="milestone-title">Month 6 — Foundation Complete</div>
+            <div class="milestone-desc">Strong math, basic circuits, C programming, first simulation</div>
+          </div>
+          <div class="milestone-tag" style="background:rgba(124,58,237,0.2);color:#7c3aed">Phase 1</div>
+        </div>
+        <div class="milestone-item">
+          <div class="milestone-dot" style="background:#06b6d4"></div>
+          <div class="milestone-content">
+            <div class="milestone-title">Month 12 — Core Electronics Master</div>
+            <div class="milestone-desc">Circuit analysis, analog/digital electronics, first PCB design</div>
+          </div>
+          <div class="milestone-tag" style="background:rgba(6,182,212,0.2);color:#06b6d4">Phase 2</div>
+        </div>
+        <div class="milestone-item">
+          <div class="milestone-dot" style="background:#10b981"></div>
+          <div class="milestone-content">
+            <div class="milestone-title">Month 24 — EEE Core Complete</div>
+            <div class="milestone-desc">Machines, power systems, control systems, signals mastered</div>
+          </div>
+          <div class="milestone-tag" style="background:rgba(16,185,129,0.2);color:#10b981">Phase 3</div>
+        </div>
+        <div class="milestone-item">
+          <div class="milestone-dot" style="background:#f59e0b"></div>
+          <div class="milestone-content">
+            <div class="milestone-title">Month 36 — Specialization Ready</div>
+            <div class="milestone-desc">Embedded Systems + VLSI proficiency, 5+ major projects</div>
+          </div>
+          <div class="milestone-tag" style="background:rgba(245,158,11,0.2);color:#f59e0b">Phase 4</div>
+        </div>
+        <div class="milestone-item">
+          <div class="milestone-dot" style="background:#ef4444"></div>
+          <div class="milestone-content">
+            <div class="milestone-title">Month 48 — Industry Ready Engineer</div>
+            <div class="milestone-desc">GATE qualified, placed/research admitted, 10+ projects on GitHub</div>
+          </div>
+          <div class="milestone-tag" style="background:rgba(239,68,68,0.2);color:#ef4444">Phase 5</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOOLS PAGE -->
+    <div class="page" id="page-tools">
+      <div class="page-header">
+        <h1>🛠️ Tools Setup Guide</h1>
+        <p>Every tool you need, organized by category with download links</p>
+      </div>
+
+      <div class="tools-grid">
+        <div class="tool-category">
+          <div class="tool-cat-title" style="color:#7c3aed">🔌 Circuit Simulation</div>
+          <div class="tool-list">
+            <div class="tool-item">
+              <div class="tool-name">LTspice</div>
+              <div class="tool-desc">Free SPICE simulator for analog circuits. Best for filters, amplifiers, power circuits.</div>
+              <div class="tool-tags"><span class="tag">Free</span><span class="tag">Windows/Mac</span><span class="tag">Essential</span></div>
+            </div>
+            <div class="tool-item">
+              <div class="tool-name">Multisim</div>
+              <div class="tool-desc">Interactive circuit simulator with virtual instruments. Great for learning.</div>
+              <div class="tool-tags"><span class="tag">Paid/Student Free</span><span class="tag">Windows</span></div>
+            </div>
+            <div class="tool-item">
+              <div class="tool-name">Proteus</div>
+              <div class="tool-desc">Circuit simulation + PCB design + microcontroller simulation. Use for Arduino/8051 projects.</div>
+              <div class="tool-tags"><span class="tag">Paid</span><span class="tag">Embedded</span><span class="tag">Essential</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-category">
+          <div class="tool-cat-title" style="color:#06b6d4">📊 Math & Signal Processing</div>
+          <div class="tool-list">
+            <div class="tool-item">
+              <div class="tool-name">MATLAB + Simulink</div>
+              <div class="tool-desc">Industry standard for signal processing, control systems, power systems simulation.</div>
+              <div class="tool-tags"><span class="tag">Student License Free</span><span class="tag">Essential</span></div>
+            </div>
+            <div class="tool-item">
+              <div class="tool-name">Python (NumPy + SciPy)</div>
+              <div class="tool-desc">Free alternative to MATLAB. Use for DSP, data analysis, AI for EEE applications.</div>
+              <div class="tool-tags"><span class="tag">Free</span><span class="tag">Open Source</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-category">
+          <div class="tool-cat-title" style="color:#10b981">🤖 Embedded Development</div>
+          <div class="tool-list">
+            <div class="tool-item">
+              <div class="tool-name">Arduino IDE</div>
+              <div class="tool-desc">Beginner-friendly IDE for Arduino boards. Start here for embedded systems.</div>
+              <div class="tool-tags"><span class="tag">Free</span><span class="tag">Beginner</span><span class="tag">First Install</span></div>
+            </div>
+            <div class="tool-item">
+              <div class="tool-name">VS Code + PlatformIO</div>
+              <div class="tool-desc">Professional embedded development environment. Supports Arduino, ESP32, STM32.</div>
+              <div class="tool-tags"><span class="tag">Free</span><span class="tag">Professional</span></div>
+            </div>
+            <div class="tool-item">
+              <div class="tool-name">STM32CubeIDE</div>
+              <div class="tool-desc">Official IDE for STM32 microcontrollers. Essential for advanced embedded work.</div>
+              <div class="tool-tags"><span class="tag">Free</span><span class="tag">Advanced</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-category">
+          <div class="tool-cat-title" style="color:#f59e0b">💾 VLSI & Digital Design</div>
+          <div class="tool-list">
+            <div class="tool-item">
+              <div class="tool-name">Vivado (Xilinx)</div>
+              <div class="tool-desc">Industry-standard FPGA design tool. For Verilog/VHDL synthesis and implementation.</div>
+              <div class="tool-tags"><span class="tag">Free WebPACK</span><span class="tag">FPGA</span><span class="tag">Essential</span></div>
+            </div>
+            <div class="tool-item">
+              <div class="tool-name">ModelSim</div>
+              <div class="tool-desc">HDL simulation tool. Simulate your Verilog/VHDL before synthesis.</div>
+              <div class="tool-tags"><span class="tag">Free Student</span><span class="tag">Simulation</span></div>
+            </div>
+            <div class="tool-item">
+              <div class="tool-name">Quartus Prime</div>
+              <div class="tool-desc">Intel/Altera FPGA design suite. Good alternative to Vivado.</div>
+              <div class="tool-tags"><span class="tag">Free Lite</span><span class="tag">FPGA</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-category">
+          <div class="tool-cat-title" style="color:#ef4444">🖥️ Development & Version Control</div>
+          <div class="tool-list">
+            <div class="tool-item">
+              <div class="tool-name">VS Code</div>
+              <div class="tool-desc">Best code editor for C, Python, Verilog, HTML. Install first!</div>
+              <div class="tool-tags"><span class="tag">Free</span><span class="tag">Install First</span></div>
+            </div>
+            <div class="tool-item">
+              <div class="tool-name">Git + GitHub</div>
+              <div class="tool-desc">Version control for all your projects. Essential for placements and internships.</div>
+              <div class="tool-tags"><span class="tag">Free</span><span class="tag">Career Essential</span></div>
+            </div>
+            <div class="tool-item">
+              <div class="tool-name">KiCad</div>
+              <div class="tool-desc">Free PCB design tool. For schematic capture and PCB layout.</div>
+              <div class="tool-tags"><span class="tag">Free</span><span class="tag">PCB Design</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">📥 Installation Priority Order</div>
+      <div class="install-order">
+        <div class="install-step">
+          <div class="install-num" style="background:#7c3aed">1</div>
+          <div class="install-info">
+            <div class="install-name">VS Code + Git</div>
+            <div class="install-why">You need this for everything else</div>
+          </div>
+        </div>
+        <div class="install-step">
+          <div class="install-num" style="background:#06b6d4">2</div>
+          <div class="install-info">
+            <div class="install-name">LTspice</div>
+            <div class="install-why">Start simulating circuits from Day 1</div>
+          </div>
+        </div>
+        <div class="install-step">
+          <div class="install-num" style="background:#10b981">3</div>
+          <div class="install-info">
+            <div class="install-name">Arduino IDE</div>
+            <div class="install-why">Begin embedded systems journey early</div>
+          </div>
+        </div>
+        <div class="install-step">
+          <div class="install-num" style="background:#f59e0b">4</div>
+          <div class="install-info">
+            <div class="install-name">MATLAB</div>
+            <div class="install-why">For math, signals, control systems</div>
+          </div>
+        </div>
+        <div class="install-step">
+          <div class="install-num" style="background:#ef4444">5</div>
+          <div class="install-info">
+            <div class="install-name">Vivado / ModelSim</div>
+            <div class="install-why">When you reach VLSI track (Month 25+)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEMESTER 1 PAGE -->
+    <div class="page" id="page-sem1">
+      <div class="page-header">
+        <h1>📘 Semester 1 — Foundation</h1>
+        <p>Month 1–6 | Building unshakeable mathematical and circuit fundamentals</p>
+      </div>
+
+      <div class="sem-overview">
+        <div class="sem-stat" style="--c:#7c3aed"><span>6</span>Months</div>
+        <div class="sem-stat" style="--c:#06b6d4"><span>5</span>Subjects</div>
+        <div class="sem-stat" style="--c:#10b981"><span>3</span>Projects</div>
+        <div class="sem-stat" style="--c:#f59e0b"><span>2</span>Certifications</div>
+      </div>
+
+      <div class="subject-grid">
+        <div class="subject-card" onclick="toggleSubject('math1')">
+          <div class="subject-header" style="--c:#7c3aed">
+            <span>📐 Engineering Mathematics I</span>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="subject-body" id="math1">
+            <div class="topic-section">
+              <div class="topic-title">📋 Topics Covered</div>
+              <div class="topic-list">
+                <div class="topic-chip">Sets & Functions</div>
+                <div class="topic-chip">Limits & Continuity</div>
+                <div class="topic-chip">Differentiation</div>
+                <div class="topic-chip">Applications of Derivatives</div>
+                <div class="topic-chip">Integration Basics</div>
+                <div class="topic-chip">Definite Integrals</div>
+                <div class="topic-chip">Applications of Integration</div>
+              </div>
+            </div>
+            <div class="concept-box">
+              <div class="concept-title">💡 Why This Matters for EEE</div>
+              <div class="concept-text">Differentiation = rate of change of voltage/current. Integration = charge accumulated over time. You use calculus in EVERY EEE subject — circuits, signals, machines, controls.</div>
+            </div>
+            <div class="formula-box">
+              <div class="formula-title">🔑 Key Formulas</div>
+              <div class="formula-item">d/dt[sin(ωt)] = ω·cos(ωt) ← Used in AC circuits</div>
+              <div class="formula-item">∫i dt = q ← Charge from current</div>
+              <div class="formula-item">v = L·di/dt ← Inductor voltage</div>
+              <div class="formula-item">i = C·dv/dt ← Capacitor current</div>
+            </div>
+            <div class="resource-box">
+              <div class="resource-title">📚 Resources</div>
+              <div class="resource-item">📖 Book: Higher Engineering Mathematics — B.S. Grewal</div>
+              <div class="resource-item">🎥 YouTube: 3Blue1Brown — Essence of Calculus</div>
+              <div class="resource-item">🎥 YouTube: Khan Academy Calculus</div>
+              <div class="resource-item">💻 Practice: NPTEL Engineering Math Course</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subject-card" onclick="toggleSubject('bee1')">
+          <div class="subject-header" style="--c:#06b6d4">
+            <span>⚡ Basic Electrical Engineering</span>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="subject-body" id="bee1">
+            <div class="topic-section">
+              <div class="topic-title">📋 Topics Covered</div>
+              <div class="topic-list">
+                <div class="topic-chip">Electric Charge & Current</div>
+                <div class="topic-chip">Voltage & EMF</div>
+                <div class="topic-chip">Ohm's Law</div>
+                <div class="topic-chip">KVL & KCL</div>
+                <div class="topic-chip">Series & Parallel Circuits</div>
+                <div class="topic-chip">Power & Energy</div>
+                <div class="topic-chip">AC Fundamentals</div>
+                <div class="topic-chip">Magnetic Circuits</div>
+              </div>
+            </div>
+            <div class="concept-box">
+              <div class="concept-title">💡 Beginner Intuition</div>
+              <div class="concept-text">Think of electricity like water: Voltage = water pressure, Current = water flow rate, Resistance = pipe narrowness. KVL says energy around a loop must balance. KCL says current in = current out at any junction.</div>
+            </div>
+            <div class="formula-box">
+              <div class="formula-title">🔑 Key Formulas</div>
+              <div class="formula-item">V = IR (Ohm's Law)</div>
+              <div class="formula-item">P = VI = I²R = V²/R (Power)</div>
+              <div class="formula-item">ΣV = 0 (KVL around any loop)</div>
+              <div class="formula-item">ΣI = 0 (KCL at any node)</div>
+              <div class="formula-item">E = P × t (Energy in Joules)</div>
+            </div>
+            <div class="resource-box">
+              <div class="resource-title">📚 Resources</div>
+              <div class="resource-item">📖 Book: Basic Electrical Engineering — Nagrath & Kothari</div>
+              <div class="resource-item">🎥 YouTube: The Engineering Mindset — Electrical Basics</div>
+              <div class="resource-item">💻 Simulate: Build circuits in LTspice from Day 1</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subject-card" onclick="toggleSubject('cprog1')">
+          <div class="subject-header" style="--c:#10b981">
+            <span>💻 C Programming</span>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="subject-body" id="cprog1">
+            <div class="topic-section">
+              <div class="topic-title">📋 Topics Covered</div>
+              <div class="topic-list">
+                <div class="topic-chip">Variables & Data Types</div>
+                <div class="topic-chip">Operators</div>
+                <div class="topic-chip">Control Flow (if/else/loops)</div>
+                <div class="topic-chip">Functions</div>
+                <div class="topic-chip">Arrays & Strings</div>
+                <div class="topic-chip">Pointers</div>
+                <div class="topic-chip">Structures</div>
+                <div class="topic-chip">File I/O</div>
+              </div>
+            </div>
+            <div class="concept-box">
+              <div class="concept-title">💡 Why C for EEE?</div>
+              <div class="concept-text">C is the language of embedded systems. Every microcontroller (Arduino, STM32, ESP32) is programmed in C/C++. Mastering C now means you can program hardware later. It's also tested in GATE and placement aptitude rounds.</div>
+            </div>
+            <div class="code-box">
+              <div class="code-title">💻 First Program — LED Blink Logic</div>
+              <pre><code>// Simulating LED blink logic in C
+#include &lt;stdio.h&gt;
+
+int main() {
+    int led_state = 0;  // 0 = OFF, 1 = ON
+    
+    for(int i = 0; i &lt; 10; i++) {
+        led_state = !led_state;  // Toggle
+        if(led_state)
+            printf("LED: ON\n");
+        else
+            printf("LED: OFF\n");
+    }
+    return 0;
+}</code></pre>
+            </div>
+            <div class="resource-box">
+              <div class="resource-title">📚 Resources</div>
+              <div class="resource-item">📖 Book: Let Us C — Yashavant Kanetkar</div>
+              <div class="resource-item">📖 Book: C Programming Language — Kernighan & Ritchie</div>
+              <div class="resource-item">🎥 YouTube: CS50x — Harvard (Free)</div>
+              <div class="resource-item">💻 Practice: HackerRank C track</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="section-title">📅 Month-by-Month Plan — Semester 1</div>
+      <div class="month-timeline">
+        <div class="month-card" onclick="showPage('week1')">
+          <div class="month-num" style="background:#7c3aed">M1</div>
+          <div class="month-info">
+            <div class="month-title">Month 1 — Math Bootcamp</div>
+            <div class="month-topics">Algebra review · Trigonometry · Functions · Limits</div>
+            <div class="month-outcome">✅ Outcome: Solve 50 calculus problems confidently</div>
+          </div>
+        </div>
+        <div class="month-card" onclick="showPage('week2')">
+          <div class="month-num" style="background:#06b6d4">M2</div>
+          <div class="month-info">
+            <div class="month-title">Month 2 — Calculus + Circuit Introduction</div>
+            <div class="month-topics">Derivatives · Integration · Ohm's Law · KVL/KCL</div>
+            <div class="month-outcome">✅ Outcome: Simulate first circuit in LTspice</div>
+          </div>
+        </div>
+        <div class="month-card">
+          <div class="month-num" style="background:#10b981">M3</div>
+          <div class="month-info">
+            <div class="month-title">Month 3 — Circuit Analysis + C Basics</div>
+            <div class="month-topics">Network theorems · Thevenin · Norton · C programming basics</div>
+            <div class="month-outcome">✅ Outcome: Solve 20 circuit problems + write 10 C programs</div>
+          </div>
+        </div>
+        <div class="month-card">
+          <div class="month-num" style="background:#f59e0b">M4</div>
+          <div class="month-info">
+            <div class="month-title">Month 4 — AC Circuits + C Advanced</div>
+            <div class="month-topics">Phasors · Impedance · Power · Resonance · Pointers in C</div>
+            <div class="month-outcome">✅ Outcome: AC circuit analysis + C calculator program</div>
+          </div>
+        </div>
+        <div class="month-card">
+          <div class="month-num" style="background:#ef4444">M5</div>
+          <div class="month-info">
+            <div class="month-title">Month 5 — Basic Electronics + Integration</div>
+            <div class="month-topics">Semiconductors · PN junction · Diodes · Rectifiers</div>
+            <div class="month-outcome">✅ Outcome: Simulate rectifier circuit + diode applications</div>
+          </div>
+        </div>
+        <div class="month-card">
+          <div class="month-num" style="background:#8b5cf6">M6</div>
+          <div class="month-info">
+            <div class="month-title">Month 6 — Projects + Revision + Certification</div>
+            <div class="month-topics">Mini project · NPTEL exam · Spaced revision · GitHub setup</div>
+            <div class="month-outcome">✅ Outcome: NPTEL certificate + 1 GitHub project</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMBEDDED SYSTEMS PAGE -->
+    <div class="page" id="page-embedded">
+      <div class="page-header">
+        <h1>🤖 Embedded Systems — Complete Roadmap</h1>
+        <p>From C programming basics to RTOS and IoT systems</p>
+      </div>
+
+      <div class="embed-phases">
+        <div class="embed-phase" onclick="toggleSubject('embed-phase1')">
+          <div class="embed-phase-header" style="--c:#7c3aed">
+            <div class="embed-phase-num">Phase 1</div>
+            <div class="embed-phase-info">
+              <div class="embed-phase-title">C Programming Mastery</div>
+              <div class="embed-phase-time">Month 1–3 | Foundation</div>
+            </div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="embed-phase-body" id="embed-phase1">
+            <div class="embed-topics-grid">
+              <div class="embed-topic-card">
+                <div class="etopic-title">📌 Variables & Data Types</div>
+                <div class="etopic-body">int, char, float, double. In embedded: uint8_t, uint16_t, uint32_t are standard. Memory matters — an 8-bit MCU has limited RAM, so choosing right data type is critical.</div>
+                <div class="etopic-code"><pre><code>uint8_t led_pin = 13;     // 0-255
+uint16_t adc_value = 0;   // 0-65535
+uint32_t timestamp = 0;   // 0-4294967295</code></pre></div>
+              </div>
+              <div class="embed-topic-card">
+                <div class="etopic-title">📌 Bit Manipulation</div>
+                <div class="etopic-body">Essential for embedded! You control hardware by setting/clearing individual bits in registers. This is how you turn GPIO pins ON/OFF, configure peripherals, etc.</div>
+                <div class="etopic-code"><pre><code>// Set bit 3 of register
+PORTB |= (1 &lt;&lt; 3);   // Set
+PORTB &amp;= ~(1 &lt;&lt; 3);  // Clear
+PORTB ^= (1 &lt;&lt; 3);   // Toggle</code></pre></div>
+              </div>
+              <div class="embed-topic-card">
+                <div class="etopic-title">📌 Pointers & Memory</div>
+                <div class="etopic-body">In embedded, you often directly access memory-mapped registers using pointers. Understanding pointers = understanding how hardware works at software level.</div>
+                <div class="etopic-code"><pre><code>// Direct register access
+volatile uint32_t *GPIO = 
+    (uint32_t *)0x40020000;
+*GPIO = 0xFF;  // Write to hardware</code></pre></div>
+              </div>
+              <div class="embed-topic-card">
+                <div class="etopic-title">📌 Interrupts Concept</div>
+                <div class="etopic-body">Hardware events (button press, timer overflow) trigger interrupts. Your MCU stops current task, runs ISR (Interrupt Service Routine), then resumes. Critical for real-time systems.</div>
+                <div class="etopic-code"><pre><code>// Arduino ISR example
+volatile bool button_pressed = false;
+
+ISR(INT0_vect) {
+    button_pressed = true;
+}</code></pre></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="embed-phase" onclick="toggleSubject('embed-phase2')">
+          <div class="embed-phase-header" style="--c:#06b6d4">
+            <div class="embed-phase-num">Phase 2</div>
+            <div class="embed-phase-info">
+              <div class="embed-phase-title">Arduino Programming</div>
+              <div class="embed-phase-time">Month 4–6 | Hands-On Hardware</div>
+            </div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="embed-phase-body" id="embed-phase2">
+            <div class="project-ladder">
+              <div class="project-rung" style="--c:#7c3aed">
+                <div class="rung-num">01</div>
+                <div class="rung-info">
+                  <div class="rung-title">LED Blink</div>
+                  <div class="rung-skill">GPIO Output · digitalWrite · delay</div>
+                  <div class="rung-code"><pre><code>void setup() {
+  pinMode(13, OUTPUT);
+}
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(1000);
+  digitalWrite(13, LOW);
+  delay(1000);
+}</code></pre></div>
+                </div>
+              </div>
+              <div class="project-rung" style="--c:#06b6d4">
+                <div class="rung-num">02</div>
+                <div class="rung-info">
+                  <div class="rung-title">Button + LED</div>
+                  <div class="rung-skill">GPIO Input · digitalRead · Pull-up resistors</div>
+                  <div class="rung-code"><pre><code>void setup() {
+  pinMode(13, OUTPUT);
+  pinMode(2, INPUT_PULLUP);
+}
+void loop() {
+  if(digitalRead(2) == LOW)
+    digitalWrite(13, HIGH);
+  else
+    digitalWrite(13, LOW);
+}</code></pre></div>
+                </div>
+              </div>
+              <div class="project-rung" style="--c:#10b981">
+                <div class="rung-num">03</div>
+                <div class="rung-info">
+                  <div class="rung-title">Temperature Sensor (DHT11)</div>
+                  <div class="rung-skill">Sensor interfacing · Libraries · Serial Monitor</div>
+                  <div class="rung-code"><pre><code>#include &lt;DHT.h&gt;
+DHT dht(2, DHT11);
+void setup() {
+  Serial.begin(9600);
+  dht.begin();
+}
+void loop() {
+  float temp = dht.readTemperature();
+  Serial.println(temp);
+  delay(2000);
+}</code></pre></div>
+                </div>
+              </div>
+              <div class="project-rung" style="--c:#f59e0b">
+                <div class="rung-num">04</div>
+                <div class="rung-info">
+                  <div class="rung-title">DC Motor Control (L298N)</div>
+                  <div class="rung-skill">PWM · analogWrite · H-Bridge · Motor Driver</div>
+                  <div class="rung-code"><pre><code>void setup() {
+  pinMode(5, OUTPUT);  // PWM
+  pinMode(6, OUTPUT);  // Direction
+}
+void loop() {
+  analogWrite(5, 128);  // 50% speed
+  digitalWrite(6, HIGH); // Forward
+  delay(3000);
+  analogWrite(5, 0);     // Stop
+  delay(1000);
+}</code></pre></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="embed-phase" onclick="toggleSubject('embed-phase3')">
+          <div class="embed-phase-header" style="--c:#10b981">
+            <div class="embed-phase-num">Phase 3</div>
+            <div class="embed-phase-info">
+              <div class="embed-phase-title">Communication Protocols</div>
+              <div class="embed-phase-time">Month 7–9 | UART · SPI · I2C · CAN</div>
+            </div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="embed-phase-body" id="embed-phase3">
+            <div class="protocol-grid">
+              <div class="protocol-card" style="--c:#7c3aed">
+                <div class="proto-name">UART</div>
+                <div class="proto-desc">Universal Asynchronous Receiver-Transmitter. 2-wire (TX/RX). Full duplex. Used for GPS modules, Bluetooth HC-05, GSM modules, debug output.</div>
+                <div class="proto-specs">
+                  <span>Speed: Up to 5Mbps</span>
+                  <span>Wires: 2 (TX, RX)</span>
+                  <span>Devices: 1-to-1</span>
+                </div>
+                <div class="proto-use">📱 Real Use: Connecting Arduino to PC, GPS, Bluetooth</div>
+              </div>
+              <div class="protocol-card" style="--c:#06b6d4">
+                <div class="proto-name">I2C</div>
+                <div class="proto-desc">Inter-Integrated Circuit. 2-wire (SDA/SCL). Multiple devices on same bus using addresses. Used for sensors (BME280, MPU6050), displays (OLED), EEPROMs.</div>
+                <div class="proto-specs">
+                  <span>Speed: 100k–3.4Mbps</span>
+                  <span>Wires: 2 (SDA, SCL)</span>
+                  <span>Devices: Up to 127</span>
+                </div>
+                <div class="proto-use">📡 Real Use: MPU6050 IMU, OLED display, BMP280</div>
+              </div>
+              <div class="protocol-card" style="--c:#10b981">
+                <div class="proto-name">SPI</div>
+                <div class="proto-desc">Serial Peripheral Interface. 4-wire (MOSI/MISO/SCK/CS). Full duplex, very fast. Used for SD cards, displays (TFT), ADC/DAC, flash memory.</div>
+                <div class="proto-specs">
+                  <span>Speed: Up to 100Mbps</span>
+                  <span>Wires: 4 (MOSI,MISO,CLK,CS)</span>
+                  <span>Full Duplex</span>
+                </div>
+                <div class="proto-use">💾 Real Use: SD card, TFT display, MAX31855</div>
+              </div>
+              <div class="protocol-card" style="--c:#f59e0b">
+                <div class="proto-name">CAN Bus</div>
+                <div class="proto-desc">Controller Area Network. Differential 2-wire bus. Extremely robust, used in automotive. All ECUs in a car communicate via CAN. Priority-based arbitration.</div>
+                <div class="proto-specs">
+                  <span>Speed: 1Mbps</span>
+                  <span>Wires: 2 (CANH, CANL)</span>
+                  <span>Automotive Standard</span>
+                </div>
+                <div class="proto-use">🚗 Real Use: Car ECUs, industrial automation, EV BMS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="embed-phase" onclick="toggleSubject('embed-phase4')">
+          <div class="embed-phase-header" style="--c:#f59e0b">
+            <div class="embed-phase-num">Phase 4</div>
+            <div class="embed-phase-info">
+              <div class="embed-phase-title">ESP32 + IoT Systems</div>
+              <div class="embed-phase-time">Month 10–12 | WiFi · MQTT · Dashboard</div>
+            </div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="embed-phase-body" id="embed-phase4">
+            <div class="iot-project-card">
+              <div class="iot-title">🌐 IoT Weather Station Project</div>
+              <div class="iot-desc">Build a complete IoT system: ESP32 reads temperature/humidity from DHT22, sends data to MQTT broker, displays on Node-RED dashboard with real-time graphs.</div>
+              <div class="iot-arch">
+                <div class="iot-node" style="--c:#7c3aed">DHT22 Sensor</div>
+                <div class="iot-arrow">→</div>
+                <div class="iot-node" style="--c:#06b6d4">ESP32</div>
+                <div class="iot-arrow">→</div>
+                <div class="iot-node" style="--c:#10b981">MQTT Broker</div>
+                <div class="iot-arrow">→</div>
+                <div class="iot-node" style="--c:#f59e0b">Node-RED</div>
+                <div class="iot-arrow">→</div>
+                <div class="iot-node" style="--c:#ef4444">Dashboard</div>
+              </div>
+              <div class="iot-skills">Skills: WiFi connection · MQTT publish/subscribe · JSON · REST API · Cloud integration</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="embed-phase" onclick="toggleSubject('embed-phase5')">
+          <div class="embed-phase-header" style="--c:#ef4444">
+            <div class="embed-phase-num">Phase 5</div>
+            <div class="embed-phase-info">
+              <div class="embed-phase-title">RTOS + FreeRTOS</div>
+              <div class="embed-phase-time">Month 13–15 | Real-Time Systems</div>
+            </div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="embed-phase-body" id="embed-phase5">
+            <div class="rtos-concepts">
+              <div class="rtos-card" style="--c:#7c3aed">
+                <div class="rtos-title">Tasks</div>
+                <div class="rtos-desc">Independent functions that run concurrently. Each task has priority. Higher priority tasks preempt lower ones. Like threads in an OS.</div>
+                <div class="rtos-code"><pre><code>void Task1(void *pvParam) {
+  while(1) {
+    // Read sensor every 100ms
+    vTaskDelay(100/portTICK_RATE_MS);
+  }
+}
+xTaskCreate(Task1,"T1",1024,NULL,1,NULL);</code></pre></div>
+              </div>
+              <div class="rtos-card" style="--c:#06b6d4">
+                <div class="rtos-title">Queues</div>
+                <div class="rtos-desc">Safe way to pass data between tasks. FIFO structure. One task writes (sends), another reads (receives). Thread-safe by design.</div>
+                <div class="rtos-code"><pre><code>QueueHandle_t xQueue;
+xQueue = xQueueCreate(10, sizeof(int));
+
+// Send from Task1
+xQueueSend(xQueue, &value, 0);
+
+// Receive in Task2
+xQueueReceive(xQueue, &value, portMAX_DELAY);</code></pre></div>
+              </div>
+              <div class="rtos-card" style="--c:#10b981">
+                <div class="rtos-title">Semaphores</div>
+                <div class="rtos-desc">Synchronization primitive. Binary semaphore = mutex. Counting semaphore = resource counter. Prevents race conditions when multiple tasks access shared resources.</div>
+                <div class="rtos-code"><pre><code>SemaphoreHandle_t xMutex;
+xMutex = xSemaphoreCreateMutex();
+
+// Protect shared resource
+xSemaphoreTake(xMutex, portMAX_DELAY);
+// Critical section here
+xSemaphoreGive(xMutex);</code></pre></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">🔨 Embedded Projects Ladder</div>
+      <div class="projects-ladder">
+        <div class="proj-level" style="--c:#10b981">
+          <div class="proj-level-title">🟢 Beginner Projects</div>
+          <div class="proj-items">
+            <div class="proj-item">LED Blink & Patterns</div>
+            <div class="proj-item">Button Debouncing</div>
+            <div class="proj-item">Temperature Display (DHT11 + LCD)</div>
+            <div class="proj-item">PWM LED Brightness Control</div>
+            <div class="proj-item">UART Communication between 2 Arduinos</div>
+          </div>
+        </div>
+        <div class="proj-level" style="--c:#f59e0b">
+          <div class="proj-level-title">🟡 Intermediate Projects</div>
+          <div class="proj-items">
+            <div class="proj-item">DC Motor Speed + Direction Control</div>
+            <div class="proj-item">Servo Motor Position Controller</div>
+            <div class="proj-item">I2C OLED Weather Station</div>
+            <div class="proj-item">SPI SD Card Data Logger</div>
+            <div class="proj-item">ESP32 IoT Dashboard (MQTT)</div>
+          </div>
+        </div>
+        <div class="proj-level" style="--c:#ef4444">
+          <div class="proj-level-title">🔴 Advanced Projects</div>
+          <div class="proj-items">
+            <div class="proj-item">FreeRTOS Multi-task System Monitor</div>
+            <div class="proj-item">CAN Bus Vehicle Data Monitor</div>
+            <div class="proj-item">STM32 Motor FOC Controller</div>
+            <div class="proj-item">Smart Home Automation (MQTT + App)</div>
+            <div class="proj-item">Wearable Health Monitor (BLE + Cloud)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VLSI PAGE -->
+    <div class="page" id="page-vlsi">
+      <div class="page-header">
+        <h1>💾 VLSI Design — Complete Roadmap</h1>
+        <p>From Digital Logic to Chip Design — Full Semiconductor Engineering Path</p>
+      </div>
+
+      <div class="vlsi-phases">
+        <div class="embed-phase" onclick="toggleSubject('vlsi-p1')">
+          <div class="embed-phase-header" style="--c:#7c3aed">
+            <div class="embed-phase-num">Phase 1</div>
+            <div class="embed-phase-info">
+              <div class="embed-phase-title">Digital Electronics Foundation</div>
+              <div class="embed-phase-time">Month 1–2 | Boolean · Gates · Combinational</div>
+            </div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="embed-phase-body" id="vlsi-p1">
+            <div class="vlsi-topic-grid">
+              <div class="vlsi-topic">
+                <div class="vt-title">🔢 Number Systems</div>
+                <div class="vt-body">Binary, Octal, Hex conversions. 2's complement arithmetic. Why binary? Transistors have 2 stable states (ON/OFF = 1/0). Everything in digital = combinations of 1s and 0s.</div>
+                <div class="vt-formula">
+                  Decimal 45 = 0010 1101 (Binary) = 2D (Hex)
+                  <br>2's complement of 0101 = 1011
+                </div>
+              </div>
+              <div class="vlsi-topic">
+                <div class="vt-title">🔀 Boolean Algebra</div>
+                <div class="vt-body">Mathematical foundation of digital logic. DeMorgan's theorem is essential — it lets you convert NAND/NOR to AND/OR/NOT combinations. All digital circuits reduce to Boolean expressions.</div>
+                <div class="vt-formula">
+                  DeMorgan's: (A·B)' = A' + B'
+                  <br>DeMorgan's: (A+B)' = A' · B'
+                  <br>Consensus: AB + AC + B'C = AB + B'C
+                </div>
+              </div>
+              <div class="vlsi-topic">
+                <div class="vt-title">🗺️ Karnaugh Maps</div>
+                <div class="vt-body">Visual method to simplify Boolean expressions. Group 1s in powers of 2 (1,2,4,8). Larger groups = simpler expression. Corner cells wrap around. Used to minimize gate count in chip design.</div>
+                <div class="vt-formula">
+                  3-var K-map: 2×4 grid
+                  <br>4-var K-map: 4×4 grid
+                  <br>Group sizes: 1,2,4,8,16 (powers of 2)
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="embed-phase" onclick="toggleSubject('vlsi-p2')">
+          <div class="embed-phase-header" style="--c:#06b6d4">
+            <div class="embed-phase-num">Phase 2</div>
+            <div class="embed-phase-info">
+              <div class="embed-phase-title">CMOS & Semiconductor Fundamentals</div>
+              <div class="embed-phase-time">Month 3–4 | MOSFETs · CMOS · Fabrication Overview</div>
+            </div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="embed-phase-body" id="vlsi-p2">
+            <div class="cmos-explain">
+              <div class="cmos-card">
+                <div class="cmos-title">🔋 MOSFET Operation (Simple)</div>
+                <div class="cmos-body">Think of MOSFET as a voltage-controlled switch. NMOS: Gate HIGH → Switch ON (conducts). Gate LOW → Switch OFF. PMOS: opposite. In CMOS, we always use one NMOS + one PMOS — so one is always OFF. This means: NO direct path from VDD to GND → Very low static power!</div>
+                <div class="cmos-visual">
+                  <div style="text-align:center;padding:15px;background:rgba(6,182,212,0.1);border-radius:8px;font-family:monospace;font-size:0.8rem">
+                    VDD<br>│<br>[PMOS] ←── Input<br>│<br>Output ──────<br>│<br>[NMOS] ←── Input<br>│<br>GND
+                  </div>
+                </div>
+              </div>
+              <div class="cmos-card">
+                <div class="cmos-title">⚡ CMOS Inverter Analysis</div>
+                <div class="cmos-body">The simplest CMOS gate. Input HIGH: NMOS on, PMOS off → Output pulled LOW. Input LOW: PMOS on, NMOS off → Output pulled HIGH. Power consumed ONLY during switching (dynamic power). Static power ≈ 0.</div>
+                <div class="cmos-formula">
+                  V_OH = VDD (Logic 1 output)
+                  <br>V_OL = 0V (Logic 0 output)
+                  <br>V_TH ≈ VDD/2 (Switching threshold)
+                  <br>P_dynamic = α·C·VDD²·f
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="embed-phase" onclick="toggleSubject('vlsi-p3')">
+          <div class="embed-phase-header" style="--c:#10b981">
+            <div class="embed-phase-num">Phase 3</div>
+            <div class="embed-phase-info">
+              <div class="embed-phase-title">Verilog HDL</div>
+              <div class="embed-phase-time">Month 5–7 | RTL Design · Simulation</div>
+            </div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="embed-phase-body" id="vlsi-p3">
+            <div class="verilog-grid">
+              <div class="ver-card">
+                <div class="ver-title">📌 Verilog Basics</div>
+                <div class="ver-code"><pre><code>// Module structure
+module and_gate (
+    input  wire a,
+    input  wire b,
+    output wire y
+);
+    assign y = a & b;
+endmodule</code></pre></div>
+              </div>
+              <div class="ver-card">
+                <div class="ver-title">📌 D Flip-Flop</div>
+                <div class="ver-code"><pre><code>module dff (
+    input  clk, rst, d,
+    output reg q
+);
+    always @(posedge clk or 
+             posedge rst) begin
+        if (rst) q <= 0;
+        else     q <= d;
+    end
+endmodule</code></pre></div>
+              </div>
+              <div class="ver-card">
+                <div class="ver-title">📌 4-bit Counter</div>
+                <div class="ver-code"><pre><code>module counter_4bit (
+    input  clk, rst,
+    output reg [3:0] count
+);
+    always @(posedge clk) begin
+        if (rst)
+            count <= 4'b0000;
+        else
+            count <= count + 1;
+    end
+endmodule</code></pre></div>
+              </div>
+              <div class="ver-card">
+                <div class="ver-title">📌 FSM (Traffic Light)</div>
+                <div class="ver-code"><pre><code>module traffic_light (
+    input clk, rst,
+    output reg [2:0] light
+);
+// RED=100 YEL=010 GRN=001
+parameter RED=0,GRN=1,YEL=2;
+reg [1:0] state;
+always @(posedge clk) begin
+  case(state)
+    RED: state <= GRN;
+    GRN: state <= YEL;
+    YEL: state <= RED;
+  endcase
+end
+endmodule</code></pre></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="embed-phase" onclick="toggleSubject('vlsi-p4')">
+          <div class="embed-phase-header" style="--c:#f59e0b">
+            <div class="embed-phase-num">Phase 4</div>
+            <div class="embed-phase-info">
+              <div class="embed-phase-title">FPGA Implementation</div>
+              <div class="embed-phase-time">Month 8–10 | Vivado · Synthesis · Implementation</div>
+            </div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="embed-phase-body" id="vlsi-p4">
+            <div class="fpga-flow">
+              <div class="flow-step" style="--c:#7c3aed">
+                <div class="flow-num">1</div>
+                <div class="flow-info">
+                  <div class="flow-title">RTL Design</div>
+                  <div class="flow-desc">Write Verilog/VHDL code describing circuit behavior</div>
+                </div>
+              </div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-step" style="--c:#06b6d4">
+                <div class="flow-num">2</div>
+                <div class="flow-info">
+                  <div class="flow-title">Simulation</div>
+                  <div class="flow-desc">Verify behavior with testbench in ModelSim/Vivado Sim</div>
+                </div>
+              </div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-step" style="--c:#10b981">
+                <div class="flow-num">3</div>
+                <div class="flow-info">
+                  <div class="flow-title">Synthesis</div>
+                  <div class="flow-desc">Convert Verilog to gate-level netlist (logic gates)</div>
+                </div>
+              </div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-step" style="--c:#f59e0b">
+                <div class="flow-num">4</div>
+                <div class="flow-info">
+                  <div class="flow-title">Implementation</div>
+                  <div class="flow-desc">Place & Route — map to actual FPGA resources (LUTs, FFs)</div>
+                </div>
+              </div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-step" style="--c:#ef4444">
+                <div class="flow-num">5</div>
+                <div class="flow-info">
+                  <div class="flow-title">Bitstream Generation</div>
+                  <div class="flow-desc">Generate programming file and load onto FPGA board</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="embed-phase" onclick="toggleSubject('vlsi-p5')">
+          <div class="embed-phase-header" style="--c:#ef4444">
+            <div class="embed-phase-num">Phase 5</div>
+            <div class="embed-phase-info">
+              <div class="embed-phase-title">STA + Physical Design Basics</div>
+              <div class="embed-phase-time">Month 11–12 | Timing · Setup/Hold · ASIC Overview</div>
+            </div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="embed-phase-body" id="vlsi-p5">
+            <div class="sta-explain">
+              <div class="sta-card">
+                <div class="sta-title">⏱️ Setup Time</div>
+                <div class="sta-body">Data must be stable BEFORE clock edge. Setup violation = data arrives too late. Causes: Long combinational path, high clock frequency, insufficient margin. Fix: Reduce logic depth, use pipelining, lower frequency.</div>
+                <div class="sta-formula">
+                  T_clk ≥ T_clk_to_Q + T_comb + T_setup
+                  <br>Setup slack = T_required - T_arrival
+                  <br>Positive slack = PASS ✅
+                </div>
+              </div>
+              <div class="sta-card">
+                <div class="sta-title">⏱️ Hold Time</div>
+                <div class="sta-body">Data must remain stable AFTER clock edge. Hold violation = data changes too soon after clock. Very dangerous — can't fix by lowering frequency! Fix: Add delay buffers on data path.</div>
+                <div class="sta-formula">
+                  T_hold ≤ T_clk_to_Q + T_comb_min
+                  <br>Hold slack = T_arrival - T_required
+                  <br>Positive slack = PASS ✅
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">🔨 VLSI Projects Ladder</div>
+      <div class="projects-ladder">
+        <div class="proj-level" style="--c:#10b981">
+          <div class="proj-level-title">🟢 Beginner VLSI Projects</div>
+          <div class="proj-items">
+            <div class="proj-item">4-bit ALU in Verilog</div>
+            <div class="proj-item">4-bit Binary Counter with Reset</div>
+            <div class="proj-item">Multiplexer/Demultiplexer Design</div>
+            <div class="proj-item">BCD to 7-Segment Display</div>
+            <div class="proj-item">Mealy/Moore FSM — Sequence Detector</div>
+          </div>
+        </div>
+        <div class="proj-level" style="--c:#f59e0b">
+          <div class="proj-level-title">🟡 Intermediate VLSI Projects</div>
+          <div class="proj-items">
+            <div class="proj-item">UART Transmitter/Receiver in Verilog</div>
+            <div class="proj-item">I2C Controller Implementation</div>
+            <div class="proj-item">SPI Master/Slave Design</div>
+            <div class="proj-item">Traffic Light Controller FSM on FPGA</div>
+            <div class="proj-item">16-bit RISC Processor (Basic)</div>
+          </div>
+        </div>
+        <div class="proj-level" style="--c:#ef4444">
+          <div class="proj-level-title">🔴 Advanced VLSI Projects</div>
+          <div class="proj-items">
+            <div class="proj-item">AXI Bus Protocol Implementation</div>
+            <div class="proj-item">FPU (Floating Point Unit) Design</div>
+            <div class="proj-item">OpenLane ASIC Flow — Custom Cell</div>
+            <div class="proj-item">Low-Power Clock Gating Design</div>
+            <div class="proj-item">Complete SoC on FPGA (RISC-V Core)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK 1 DAILY PLANNER -->
+    <div class="page" id="page-week1">
+      <div class="page-header">
+        <h1>📅 Week 1 — Day-by-Day Planner</h1>
+        <p>Month 1 · Foundation Week · Math + Tools Setup</p>
+      </div>
+
+      <div class="week-overview">
+        <div class="week-goal">🎯 Week Goal: Build math intuition + setup all tools + write first C program</div>
+      </div>
+
+      <div class="days-container">
+
+        <!-- DAY 1 -->
+        <div class="day-card" onclick="toggleDay('day1')">
+          <div class="day-header">
+            <div class="day-num" style="background:#7c3aed">Day 1</div>
+            <div class="day-title">Number Systems, Algebra Review & Environment Setup</div>
+            <div class="day-tag">Foundation</div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="day-body" id="day1">
+            <div class="time-schedule">
+              <div class="ts-block" style="--c:#7c3aed">
+                <div class="ts-time">⏰ 0–20 min | WARM UP</div>
+                <div class="ts-content">
+                  <div class="ts-title">Review: Why study EEE from scratch?</div>
+                  <div class="ts-detail">Write down 5 goals for this journey. What domain excites you? (Embedded/VLSI/Power/EV). This emotional anchoring will fuel consistency.</div>
+                </div>
+              </div>
+              <div class="ts-block" style="--c:#06b6d4">
+                <div class="ts-time">⏰ 20–60 min | THEORY</div>
+                <div class="ts-content">
+                  <div class="ts-title">Topic: Number Systems + Basic Algebra</div>
+                  <div class="ts-detail">
+                    <strong>Concept:</strong> Binary (base-2) is the language of all electronics. Every voltage in a circuit is either HIGH (1) or LOW (0) at digital level.<br><br>
+                    <strong>Key Topics:</strong> Decimal ↔ Binary ↔ Hex conversions, BODMAS, algebraic manipulation, solving linear equations<br><br>
+                    <strong>Why it matters:</strong> IP addresses, memory addresses, register values — all in hex/binary. You'll see this daily in embedded work.
+                  </div>
+                  <div class="ts-formula-mini">
+                    Decimal to Binary: Divide by 2, note remainders<br>
+                    45 ÷ 2 = 22 R1 | 22 ÷ 2 = 11 R0 | 11 ÷ 2 = 5 R1 | 5 ÷ 2 = 2 R1 | 2 ÷ 2 = 1 R0 | 1 ÷ 2 = 0 R1<br>
+                    → 45 = 101101₂ = 0x2D
+                  </div>
+                </div>
+              </div>
+              <div class="ts-block" style="--c:#10b981">
+                <div class="ts-time">⏰ 60–120 min | PRACTICE</div>
+                <div class="ts-content">
+                  <div class="ts-title">Problem Set — Day 1</div>
+                  <div class="ts-problems">
+                    <div class="problem-item">1. Convert 255 to binary and hex → ______</div>
+                    <div class="problem-item">2. Convert 0xFF to decimal → ______</div>
+                    <div class="problem-item">3. Add binary: 1010 + 0111 = ______</div>
+                    <div class="problem-item">4. Solve: 3x + 7 = 22 → x = ______</div>
+                    <div class="problem-item">5. Simplify: (x² - 4)/(x - 2) → ______</div>
+                    <div class="problem-item">6. If 2⁸ = 256, what is 2¹⁰? → ______</div>
+                    <div class="problem-item">7. Convert 1100 1010 binary to hex → ______</div>
+                    <div class="problem-item">8. What is the range of 8-bit unsigned integer? → ______</div>
+                  </div>
+                </div>
+              </div>
+              <div class="ts-block" style="--c:#f59e0b">
+                <div class="ts-time">⏰ 120–160 min | IMPLEMENTATION</div>
+                <div class="ts-content">
+                  <div class="ts-title">Task: Setup Development Environment</div>
+                  <div class="ts-checklist">
+                    <div class="check-item">☐ Download & Install VS Code from code.visualstudio.com</div>
+                    <div class="check-item">☐ Install C/C++ extension in VS Code</div>
+                    <div class="check-item">☐ Install GCC compiler (MinGW for Windows)</div>
+                    <div class="check-item">☐ Create folder: Documents/EEE_Roadmap/</div>
+                    <div class="check-item">☐ Create GitHub account at github.com</div>
+                    <div class="check-item">☐ Install Git from git-scm.com</div>
+                    <div class="check-item">☐ Run first C program (Hello World)</div>
+                  </div>
+                  <div class="ts-code"><pre><code>// hello_world.c — Your first program!
+#include &lt;stdio.h&gt;
+int main() {
+    printf("Hello, EEE Engineer!\n");
+    printf("Journey begins today!\n");
+    return 0;
+}
+// Compile: gcc hello_world.c -o hello
+// Run: ./hello</code></pre></div>
+                </div>
+              </div>
+              <div class="ts-block" style="--c:#ef4444">
+                <div class="ts-time">⏰ 160–180 min | REVISION + QUIZ</div>
+                <div class="ts-content">
+                  <div class="ts-title">Daily Quiz — 5 Quick Questions</div>
+                  <div class="quiz-container" id="quiz-day1">
+                    <div class="quiz-q">Q1: What is 1010₂ in decimal?
+                      <div class="quiz-options">
+                        <div class="quiz-opt" onclick="checkAns(this,'wrong')">A) 5</div>
+                        <div class="quiz-opt" onclick="checkAns(this,'correct')">B) 10</div>
+                        <div class="quiz-opt" onclick="checkAns(this,'wrong')">C) 12</div>
+                        <div class="quiz-opt" onclick="checkAns(this,'wrong')">D) 8</div>
+                      </div>
+                    </div>
+                    <div class="quiz-q">Q2: What is 0xFF in decimal?
+                      <div class="quiz-options">
+                        <div class="quiz-opt" onclick="checkAns(this,'wrong')">A) 128</div>
+                        <div class="quiz-opt" onclick="checkAns(this,'wrong')">B) 250</div>
+                        <div class="quiz-opt" onclick="checkAns(this,'correct')">C) 255</div>
+                        <div class="quiz-opt" onclick="checkAns(this,'wrong')">D) 240</div>
+                      </div>
+                    </div>
+                    <div class="quiz-q">Q3: An 8-bit register can store max value of?
+                      <div class="quiz-options">
+                        <div class="quiz-opt" onclick="checkAns(this,'wrong')">A) 128</div>
+                        <div class="quiz-opt" onclick="checkAns(this,'correct')">B) 255</div>
+                        <div class="quiz-opt" onclick="checkAns(this,'wrong')">C) 256</div>
+                        <div class="quiz-opt" onclick="checkAns(this,'wrong')">D) 512</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="day-outcome">
+              <div class="outcome-title">✅ Day 1 Expected Outcomes</div>
+              <div class="outcome-list">
+                <div class="outcome-item">✓ Can convert numbers between decimal, binary, hex</div>
+                <div class="outcome-item">✓ VS Code + GCC installed and working</div>
+                <div class="outcome-item">✓ GitHub account created</div>
+                <div class="outcome-item">✓ First C program compiled and run</div>
+                <div class="outcome-item">✓ 5 engineering goals written down</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAY 2 -->
+        <div class="day-card" onclick="toggleDay('day2')">
+          <div class="day-header">
+            <div class="day-num" style="background:#06b6d4">Day 2</div>
+            <div class="day-title">Trigonometry + Functions + Limits Introduction</div>
+            <div class="day-tag">Mathematics</div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="day-body" id="day2">
+            <div class="time-schedule">
+              <div class="ts-block" style="--c:#7c3aed">
+                <div class="ts-time">⏰ 0–20 min | REVISION</div>
+                <div class="ts-content">
+                  <div class="ts-title">Revise Day 1: Number conversions</div>
+                  <div class="ts-detail">Convert 0b11001010 to hex and decimal. Verify your Day 1 quiz answers. Quick mental math: 2⁴=?, 2⁸=?, 2¹⁶=?</div>
+                </div>
+              </div>
+              <div class="ts-block" style="--c:#06b6d4">
+                <div class="ts-time">⏰ 20–60 min | THEORY</div>
+                <div class="ts-content">
+                  <div class="ts-title">Trigonometry for EEE Engineers</div>
+                  <div class="ts-detail">
+                    <strong>Why trig in EEE?</strong> AC voltages and currents are SINUSOIDAL. v(t) = Vm·sin(ωt + φ). Every AC analysis uses sin, cos, tan, and their identities. Fourier series decomposes ANY signal into sine waves!<br><br>
+                    <strong>Key topics:</strong> Unit circle, sin/cos/tan definitions, important angles (0°,30°,45°,60°,90°), trig identities, sine rule, phasor relationship.
+                  </div>
+                  <div class="ts-formula-mini">
+                    sin²θ + cos²θ = 1 (Pythagorean identity)<br>
+                    sin(A+B) = sinA·cosB + cosA·sinB<br>
+                    cos(A+B) = cosA·cosB - sinA·sinB<br>
+                    sin(90°-θ) = cosθ → Very useful in circuit analysis<br>
+                    v(t) = Vm·sin(ωt + φ) → AC voltage waveform
+                  </div>
+                </div>
+              </div>
+              <div class="ts-block" style="--c:#10b981">
+                <div class="ts-time">⏰ 60–120 min | PRACTICE</div>
+                <div class="ts-content">
+                  <div class="ts-title">Trigonometry Problem Set</div>
+                  <div class="ts-problems">
+                    <div class="problem-item">1. Find sin(45°), cos(60°), tan(30°)</div>
+                    <div class="problem-item">2. Simplify: sin²(30°) + cos²(30°) = ?</div>
+                    <div class="problem-item">3. If v = 230sin(314t + 30°), find amplitude, frequency, phase</div>
+                    <div class="problem-item">4. Convert 60Hz AC to ω (angular frequency)</div>
+                    <div class="problem-item">5. Find sin(75°) using sin(45°+30°)</div>
+                    <div class="problem-item">6. At t=0, what is v(0) = 100sin(ωt + 45°)?</div>
+                  </div>
+                </div>
+              </div>
+              <div class="ts-block" style="--c:#f59e0b">
+                <div class="ts-time">⏰ 120–160 min | IMPLEMENTATION</div>
+                <div class="ts-content">
+                  <div class="ts-title">C Program: Trig Calculator</div>
+                  <div class="ts-code"><pre><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+int main() {
+    double angle_deg, angle_rad;
+    double Vm = 230.0;  // Peak voltage
+    double freq = 50.0; // 50 Hz
+    double omega = 2 * M_PI * freq;
+    
+    printf("AC Voltage Analysis\n");
+    printf("==================\n");
+    printf("Vm = %.1f V\n", Vm);
+    printf("f  = %.1f Hz\n", freq);
+    printf("ω  = %.2f rad/s\n", omega);
+    
+    // Calculate voltage at different times
+    double t;
+    for(t = 0; t &lt;= 0.02; t += 0.005) {
+        double v = Vm * sin(omega * t);
+        printf("t=%.3fs  v=%.2fV\n", t, v);
+    }
+    return 0;
+}
+// Compile: gcc -o trig trig.c -lm
+// Run: ./trig</code></pre></div>
+                </div>
+              </div>
+              <div class="ts-block" style="--c:#ef4444">
+                <div class="ts-time">⏰ 160–180 min | REVISION</div>
+                <div class="ts-content">
+                  <div class="ts-title">📓 Note-Making Template</div>
+                  <div class="ts-detail">
+                    Create notes with: Topic → Key formula → Real EEE connection → One example. This 4-column format builds strong associative memory.
+                    <br><br>Example: sin(ωt+φ) → v(t) = Vm·sin(ωt+φ) → AC voltage waveform → v = 230sin(314t+30°)
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="day-outcome">
+              <div class="outcome-title">✅ Day 2 Expected Outcomes</div>
+              <div class="outcome-list">
+                <div class="outcome-item">✓ Can work with trig functions and identities</div>
+                <div class="outcome-item">✓ Understand connection between sin waves and AC circuits</div>
+                <div class="outcome-item">✓ Written AC voltage analysis program in C</div>
+                <div class="outcome-item">✓ Note-making system established</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAY 3 -->
+        <div class="day-card" onclick="toggleDay('day3')">
+          <div class="day-header">
+            <div class="day-num" style="background:#10b981">Day 3</div>
+            <div class="day-title">Differentiation — Theory, Formulas & Circuit Applications</div>
+            <div class="day-tag">Calculus</div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="day-body" id="day3">
+            <div class="time-schedule">
+              <div class="ts-block" style="--c:#7c3aed">
+                <div class="ts-time">⏰ 0–20 min | REVISION</div>
+                <div class="ts-content">
+                  <div class="ts-title">Quick Recall: Trig values + AC equation parts</div>
+                  <div class="ts-detail">Flashcard review: sin(30°)=?, cos(45°)=?, ω for 50Hz=?</div>
+                </div>
+              </div>
+              <div class="ts-block" style="--c:#06b6d4">
+                <div class="ts-time">⏰ 20–60 min | THEORY</div>
+                <div class="ts-content">
+                  <div class="ts-title">Differentiation — The Rate of Change</div>
+                  <div class="ts-detail">
+                    <strong>Intuition:</strong> Derivative = how fast something is changing. In circuits: Inductor voltage = L × (rate of change of current). Capacitor current = C × (rate of change of voltage).<br><br>
+                    <strong>Think of it:</strong> Speed = rate of change of position. Voltage across inductor = rate of change of current × L.
+                  </div>
+                  <div class="ts-formula-mini">
+                    d/dx[xⁿ] = n·xⁿ⁻¹ (Power rule)<br>
+                    d/dt[sin(ωt)] = ω·cos(ωt)<br>
+                    d/dt[cos(ωt)] = -ω·sin(ωt)<br>
+                    d/dt[eᵃᵗ] = a·eᵃᵗ<br>
+                    ← KEY EEE FORMULAS →<br>
+                    v_L = L·di/dt (Inductor voltage)<br>
+                    i_C = C·dv/dt (Capacitor current)
+                  </div>
+                </div>
+              </div>
+              <div class="ts-block" style="--c:#10b981">
+                <div class="ts-time">⏰ 60–120 min | PRACTICE</div>
+                <div class="ts-content">
+                  <div class="ts-title">Differentiation Problem Set</div>
+                  <div class="ts-problems">
+                    <div class="problem-item">1. d/dt[5t³ - 3t² + 7t - 2] = ?</div>
+                    <div class="problem-item">2. d/dt[10sin(100πt)] = ?</div>
+                    <div class="problem-item">3. If i(t) = 5sin(314t) A through L=0.1H, find v_L(t)</div>
+                    <div class="problem-item">4. If v(t) = 100cos(ωt) across C=100μF, find i_C(t)</div>
+                    <div class="problem-item">5. Find d/dt[e^(-2t)·cos(3t)] using product rule</div>
+                    <div class="problem-item">6. Find velocity if position x(t) = 3t² + 5t</div>
+                  </div>
+                </div>
+              </div>
+              <div class="ts-block" style="--c:#f59e0b">
+                <div class="ts-time">⏰ 120–160 min | SIMULATION</div>
+                <div class="ts-content">
+                  <div class="ts-title">LTspice: Observe Inductor Voltage</div>
+                  <div class="ts-detail">
+                    Open LTspice → New schematic → Place inductor (L=100mH) + AC source (1kHz sine) + resistor in series → Run transient simulation → Plot both i(L) and v(L). Notice: v(L) leads i(L) by 90°. This IS differentiation in action — d/dt[sin] = cos!
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="day-outcome">
+              <div class="outcome-title">✅ Day 3 Expected Outcomes</div>
+              <div class="outcome-list">
+                <div class="outcome-item">✓ Can differentiate polynomials, sin, cos, exponentials</div>
+                <div class="outcome-item">✓ Understand v_L = L·di/dt and i_C = C·dv/dt physically</div>
+                <div class="outcome-item">✓ Observed differentiation effect in LTspice simulation</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAY 4 -->
+        <div class="day-card" onclick="toggleDay('day4')">
+          <div class="day-header">
+            <div class="day-num" style="background:#f59e0b">Day 4</div>
+            <div class="day-title">Integration — Accumulation, Charge & Energy</div>
+            <div class="day-tag">Calculus</div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="day-body" id="day4">
+            <div class="time-schedule">
+              <div class="ts-block" style="--c:#06b6d4">
+                <div class="ts-time">⏰ 20–60 min | THEORY</div>
+                <div class="ts-content">
+                  <div class="ts-title">Integration — Accumulation Over Time</div>
+                  <div class="ts-detail">
+                    <strong>Intuition:</strong> Integration = accumulation = area under curve. In circuits: Charge is the accumulation of current over time. Energy is accumulation of power over time.<br><br>
+                    If you know current flowing through a capacitor, integration gives you the voltage that builds up!
+                  </div>
+                  <div class="ts-formula-mini">
+                    ∫xⁿ dx = xⁿ⁺¹/(n+1) + C<br>
+                    ∫sin(ωt) dt = -cos(ωt)/ω + C<br>
+                    ∫cos(ωt) dt = sin(ωt)/ω + C<br>
+                    ∫eᵃᵗ dt = eᵃᵗ/a + C<br>
+                    ← KEY EEE →<br>
+                    q = ∫i dt (Charge from current)<br>
+                    v_C = (1/C)∫i dt (Capacitor voltage)<br>
+                    E = ∫P dt = ∫VI dt (Energy)
+                  </div>
+                </div>
+              </div>
+              <div class="ts-block" style="--c:#10b981">
+                <div class="ts-time">⏰ 60–120 min | PRACTICE</div>
+                <div class="ts-content">
+                  <div class="ts-title">Integration Problem Set</div>
+                  <div class="ts-problems">
+                    <div class="problem-item">1. ∫(6t² - 4t + 3) dt = ?</div>
+                    <div class="problem-item">2. ∫₀^π sin(t) dt = ?</div>
+                    <div class="problem-item">3. If i(t) = 2cos(100t) flows through C=50μF, find v_C(t)</div>
+                    <div class="problem-item">4. Find charge if i = 3A for 10 seconds</div>
+                    <div class="problem-item">5. Calculate energy if P = 100W for 1 hour</div>
+                    <div class="problem-item">6. ∫₀^T (Vm·sin(ωt))² dt = ? (RMS calculation)</div>
+                  </div>
+                </div>
+              </div>
+              <div class="ts-block" style="--c:#f59e0b">
+                <div class="ts-time">⏰ 120–160 min | C PROGRAM</div>
+                <div class="ts-content">
+                  <div class="ts-title">Numerical Integration in C (Trapezoidal Rule)</div>
+                  <div class="ts-code"><pre><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+// Calculate charge = integral of current
+double current(double t) {
+    return 2.0 * cos(100.0 * t); // i(t) = 2cos(100t)
+}
+
+int main() {
+    double a = 0, b = 0.1;    // 0 to 0.1 seconds
+    int n = 1000;               // steps
+    double h = (b - a) / n;
+    double charge = 0;
+    
+    // Trapezoidal integration
+    for(int i = 0; i &lt; n; i++) {
+        double t1 = a + i * h;
+        double t2 = a + (i+1) * h;
+        charge += 0.5 * h * (current(t1) + current(t2));
+    }
+    
+    printf("Total charge = %.6f Coulombs\n", charge);
+    return 0;
+}</code></pre></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAY 5 -->
+        <div class="day-card" onclick="toggleDay('day5')">
+          <div class="day-header">
+            <div class="day-num" style="background:#ef4444">Day 5</div>
+            <div class="day-title">Ohm's Law, KVL, KCL — Circuit Fundamentals</div>
+            <div class="day-tag">Circuits</div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="day-body" id="day5">
+            <div class="time-schedule">
+              <div class="ts-block" style="--c:#06b6d4">
+                <div class="ts-time">⏰ 20–60 min | THEORY</div>
+                <div class="ts-content">
+                  <div class="ts-title">The Three Laws That Govern ALL Circuits</div>
+                  <div class="ts-detail">
+                    <strong>Ohm's Law:</strong> V = IR. The most fundamental equation in electrical engineering. If you know any two of V, I, R — you know the third.<br><br>
+                    <strong>KVL (Kirchhoff's Voltage Law):</strong> The sum of voltages around any closed loop = 0. Energy conservation! Voltages rise = voltages drop in any complete loop.<br><br>
+                    <strong>KCL (Kirchhoff's Current Law):</strong> Sum of currents at any node = 0. Charge conservation! Current flowing in = current flowing out.
+                  </div>
+                  <div class="ts-formula-mini">
+                    V = IR, I = V/R, R = V/I<br>
+                    P = VI = I²R = V²/R<br>
+                    KVL: ΣV_rise = ΣV_drop (around any loop)<br>
+                    KCL: ΣI_in = ΣI_out (at any node)<br>
+                    Series: R_total = R1 + R2 + R3<br>
+                    Parallel: 1/R_total = 1/R1 + 1/R2 + 1/R3
+                  </div>
+                </div>
+              </div>
+              <div class="ts-block" style="--c:#10b981">
+                <div class="ts-time">⏰ 60–120 min | PRACTICE</div>
+                <div class="ts-content">
+                  <div class="ts-title">Circuit Problem Set</div>
+                  <div class="ts-problems">
+                    <div class="problem-item">1. V=12V, R=4Ω. Find I and Power.</div>
+                    <div class="problem-item">2. R1=10Ω, R2=20Ω in series with 30V. Find I, V1, V2.</div>
+                    <div class="problem-item">3. R1=6Ω, R2=3Ω in parallel with 12V. Find I total.</div>
+                    <div class="problem-item">4. Apply KVL: 10V source, R1=2Ω, R2=3Ω in series. Find current.</div>
+                    <div class="problem-item">5. At a node: I1=5A in, I2=2A out, I3=? (use KCL)</div>
+                    <div class="problem-item">6. Design: What resistor limits LED current to 20mA at 5V (LED drop = 2V)?</div>
+                  </div>
+                </div>
+              </div>
+              <div class="ts-block" style="--c:#f59e0b">
+                <div class="ts-time">⏰ 120–160 min | SIMULATION</div>
+                <div class="ts-content">
+                  <div class="ts-title">LTspice: Build and Verify Your Circuits</div>
+                  <div class="ts-detail">
+                    1. Build the series circuit from Problem 2 in LTspice<br>
+                    2. Run DC operating point (.op)<br>
+                    3. Verify V1, V2, I match your calculations<br>
+                    4. Build parallel circuit from Problem 3<br>
+                    5. Take screenshot and save to your GitHub project folder
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAY 6 -->
+        <div class="day-card" onclick="toggleDay('day6')">
+          <div class="day-header">
+            <div class="day-num" style="background:#8b5cf6">Day 6</div>
+            <div class="day-title">Network Theorems — Thevenin, Norton, Superposition</div>
+            <div class="day-tag">Circuits</div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="day-body" id="day6">
+            <div class="time-schedule">
+              <div class="ts-block" style="--c:#06b6d4">
+                <div class="ts-time">⏰ 20–60 min | THEORY</div>
+                <div class="ts-content">
+                  <div class="ts-title">Simplifying Complex Circuits</div>
+                  <div class="ts-detail">
+                    <strong>Thevenin's Theorem:</strong> ANY linear circuit can be replaced by ONE voltage source (V_th) in series with ONE resistance (R_th). Powerful simplification!<br><br>
+                    <strong>Norton's Theorem:</strong> Same idea but with current source (I_N) in parallel with R_N. V_th = I_N × R_th<br><br>
+                    <strong>Superposition:</strong> When multiple sources exist — analyze one source at a time (others set to zero). Add results.
+                  </div>
+                  <div class="ts-formula-mini">
+                    Thevenin: V_th = Open circuit voltage<br>
+                    R_th = Resistance seen from terminals (sources killed)<br>
+                    Norton: I_N = Short circuit current<br>
+                    R_N = R_th<br>
+                    Conversion: V_th = I_N × R_th<br>
+                    Superposition: Total response = Sum of individual responses
+                  </div>
+                </div>
+              </div>
+              <div class="ts-block" style="--c:#10b981">
+                <div class="ts-time">⏰ 60–120 min | PRACTICE</div>
+                <div class="ts-content">
+                  <div class="ts-title">Theorem Application Problems</div>
+                  <div class="ts-problems">
+                    <div class="problem-item">1. Find Thevenin equivalent (V_th, R_th) for circuit with 10V, R1=4Ω, R2=6Ω</div>
+                    <div class="problem-item">2. Using Thevenin, find current through 5Ω load</div>
+                    <div class="problem-item">3. Convert your Thevenin to Norton equivalent</div>
+                    <div class="problem-item">4. Superposition: 2 sources 12V and 6V with resistors — find I through middle branch</div>
+                    <div class="problem-item">5. Maximum Power Transfer: Find R_L for max power from a source with R_s=10Ω</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DAY 7 -->
+        <div class="day-card" onclick="toggleDay('day7')">
+          <div class="day-header">
+            <div class="day-num" style="background:#14b8a6">Day 7</div>
+            <div class="day-title">Week 1 Review + Mini Project + GitHub Push</div>
+            <div class="day-tag">Review Day</div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="day-body" id="day7">
+            <div class="time-schedule">
+              <div class="ts-block" style="--c:#7c3aed">
+                <div class="ts-time">⏰ 0–40 min | COMPREHENSIVE REVIEW</div>
+                <div class="ts-content">
+                  <div class="ts-title">Week 1 Complete Revision</div>
+                  <div class="ts-detail">
+                    Go through all your notes from Days 1-6. Use the following checklist to confirm understanding:
+                  </div>
+                  <div class="ts-checklist">
+                    <div class="check-item">☐ Can convert between decimal/binary/hex without calculator</div>
+                    <div class="check-item">☐ Know all trig values at standard angles</div>
+                    <div class="check-item">☐ Can differentiate sin, cos, xⁿ, eᵃᵗ</div>
+                    <div class="check-item">☐ Can integrate the same functions</div>
+                    <div class="check-item">☐ Can apply KVL and KCL to solve circuits</div>
+                    <div class="check-item">☐ Can find Thevenin equivalent of a circuit</div>
+                    <div class="check-item">☐ Can write and compile C programs</div>
+                  </div>
+                </div>
+              </div>
+              <div class="ts-block" style="--c:#10b981">
+                <div class="ts-time">⏰ 40–140 min | MINI PROJECT</div>
+                <div class="ts-content">
+                  <div class="ts-title">Mini Project: Circuit Calculator in C</div>
+                  <div class="ts-code"><pre><code>#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+// Ohm's Law Calculator
+void ohms_law() {
+    int choice;
+    double V, I, R, P;
+    printf("\n=== Ohm's Law Calculator ===\n");
+    printf("Find: 1)Voltage 2)Current 3)Resistance\n");
+    printf("Choice: "); scanf("%d", &choice);
+    
+    switch(choice) {
+        case 1:
+            printf("Enter I(A) and R(Ω): ");
+            scanf("%lf %lf", &I, &R);
+            V = I * R;
+            P = I * I * R;
+            printf("V = %.3f V\n", V);
+            printf("P = %.3f W\n", P);
+            break;
+        case 2:
+            printf("Enter V(V) and R(Ω): ");
+            scanf("%lf %lf", &V, &R);
+            I = V / R;
+            printf("I = %.3f A\n", I);
+            break;
+        case 3:
+            printf("Enter V(V) and I(A): ");
+            scanf("%lf %lf", &V, &I);
+            R = V / I;
+            printf("R = %.3f Ω\n", R);
+            break;
+    }
+}
+
+// Series/Parallel Resistors
+void resistor_calc() {
+    int n, type;
+    double r[10], total = 0, inv_total = 0;
+    printf("\n=== Resistor Calculator ===\n");
+    printf("1)Series 2)Parallel: "); scanf("%d", &type);
+    printf("Number of resistors: "); scanf("%d", &n);
+    
+    for(int i = 0; i &lt; n; i++) {
+        printf("R%d (Ω): ", i+1); scanf("%lf", &r[i]);
+        if(type == 1) total += r[i];
+        else inv_total += 1.0 / r[i];
+    }
+    
+    if(type == 1) printf("Series R_total = %.3f Ω\n", total);
+    else printf("Parallel R_total = %.3f Ω\n", 1.0/inv_total);
+}
+
+// AC Voltage Analysis
+void ac_analysis() {
+    double Vm, freq, phase, t;
+    printf("\n=== AC Voltage Analysis ===\n");
+    printf("Peak voltage (V): "); scanf("%lf", &Vm);
+    printf("Frequency (Hz): "); scanf("%lf", &freq);
+    printf("Phase angle (degrees): "); scanf("%lf", &phase);
+    
+    double omega = 2 * M_PI * freq;
+    double phi = phase * M_PI / 180.0;
+    double Vrms = Vm / sqrt(2.0);
+    
+    printf("\nω = %.2f rad/s\n", omega);
+    printf("Vrms = %.2f V\n", Vrms);
+    printf("Period T = %.4f s\n\n", 1.0/freq);
+    
+    printf("Time(ms)  Voltage(V)\n");
+    for(t = 0; t &lt;= 1.0/freq; t += 1.0/freq/8) {
+        double v = Vm * sin(omega * t + phi);
+        printf("  %.2f      %.2f\n", t*1000, v);
+    }
+}
+
+int main() {
+    int choice;
+    printf("╔══════════════════════════════╗\n");
+    printf("║   EEE Circuit Calculator     ║\n");
+    printf("╚══════════════════════════════╝\n");
+    
+    do {
+        printf("\n1) Ohm's Law\n2) Resistors\n");
+        printf("3) AC Analysis\n4) Exit\n");
+        printf("Choice: "); scanf("%d", &choice);
+        
+        switch(choice) {
+            case 1: ohms_law(); break;
+            case 2: resistor_calc(); break;
+            case 3: ac_analysis(); break;
+        }
+    } while(choice != 4);
+    
+    return 0;
+}</code></pre></div>
+                </div>
+              </div>
+              <div class="ts-block" style="--c:#f59e0b">
+                <div class="ts-time">⏰ 140–180 min | GITHUB</div>
+                <div class="ts-content">
+                  <div class="ts-title">Push Your First Project to GitHub</div>
+                  <div class="ts-checklist">
+                    <div class="check-item">☐ git init (in project folder)</div>
+                    <div class="check-item">☐ git add . </div>
+                    <div class="check-item">☐ git commit -m "Week 1: Circuit Calculator"</div>
+                    <div class="check-item">☐ Create repo on GitHub: "eee-projects"</div>
+                    <div class="check-item">☐ git remote add origin [your repo URL]</div>
+                    <div class="check-item">☐ git push -u origin main</div>
+                    <div class="check-item">☐ Add README.md explaining what you built</div>
+                    <div class="check-item">☐ Add LTspice screenshots to repo</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="day-outcome">
+              <div class="outcome-title">🏆 Week 1 Complete! Achievements:</div>
+              <div class="outcome-list">
+                <div class="outcome-item">✓ Development environment fully set up</div>
+                <div class="outcome-item">✓ Math foundation: Trig + Calculus basics</div>
+                <div class="outcome-item">✓ Circuit fundamentals: KVL, KCL, Thevenin</div>
+                <div class="outcome-item">✓ First C programs written and running</div>
+                <div class="outcome-item">✓ LTspice circuits simulated</div>
+                <div class="outcome-item">✓ First GitHub project pushed!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- WEEK 2 PLANNER -->
+    <div class="page" id="page-week2">
+      <div class="page-header">
+        <h1>📅 Week 2 — Advanced Math + AC Circuits</h1>
+        <p>Month 1, Week 2 · Complex Numbers + Phasors + Impedance</p>
+      </div>
+      <div class="week-overview">
+        <div class="week-goal">🎯 Week Goal: Master complex numbers, phasor analysis, and simulate AC circuits</div>
+      </div>
+      <div class="days-container">
+        <div class="day-card" onclick="toggleDay('d2-1')">
+          <div class="day-header">
+            <div class="day-num" style="background:#7c3aed">Day 8</div>
+            <div class="day-title">Complex Numbers — Rectangular, Polar & Euler Forms</div>
+            <div class="day-tag">Mathematics</div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="day-body" id="d2-1">
+            <div class="concept-box">
+              <div class="concept-title">💡 Why Complex Numbers for EEE?</div>
+              <div class="concept-text">Complex numbers ARE phasors. In AC circuit analysis, instead of solving differential equations every time, we convert sinusoids to phasors (complex numbers) and use simple algebra. Impedance Z = R + jX is a complex number. This makes AC analysis as easy as DC!</div>
+            </div>
+            <div class="formula-box">
+              <div class="formula-title">🔑 Complex Number Forms</div>
+              <div class="formula-item">Rectangular: z = a + jb (where j = √-1)</div>
+              <div class="formula-item">Polar: z = r∠θ (r = magnitude, θ = angle)</div>
+              <div class="formula-item">Euler: z = r·e^(jθ) = r(cosθ + j·sinθ)</div>
+              <div class="formula-item">Magnitude: r = √(a² + b²)</div>
+              <div class="formula-item">Angle: θ = arctan(b/a)</div>
+              <div class="formula-item">Impedance: Z = R + jωL - j/(ωC)</div>
+              <div class="formula-item">Phasor: v(t) = Vm·sin(ωt+φ) ↔ V = Vm∠φ</div>
+            </div>
+            <div class="resource-box">
+              <div class="resource-title">📚 Study Resources</div>
+              <div class="resource-item">🎥 3Blue1Brown: Euler's Formula Visualized</div>
+              <div class="resource-item">📖 Hayt & Kemmerly: Engineering Circuit Analysis Ch.9</div>
+              <div class="resource-item">💻 Practice complex arithmetic: wolfram alpha</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-card" onclick="toggleDay('d2-2')">
+          <div class="day-header">
+            <div class="day-num" style="background:#06b6d4">Day 9</div>
+            <div class="day-title">Phasors + Impedance + AC Power Analysis</div>
+            <div class="day-tag">AC Circuits</div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="day-body" id="d2-2">
+            <div class="formula-box">
+              <div class="formula-title">🔑 AC Circuit Key Formulas</div>
+              <div class="formula-item">Z_R = R (Resistor impedance — no phase shift)</div>
+              <div class="formula-item">Z_L = jωL = ωL∠90° (Inductor — current lags)</div>
+              <div class="formula-item">Z_C = 1/(jωC) = (1/ωC)∠-90° (Cap — current leads)</div>
+              <div class="formula-item">Total Z (series) = R + j(ωL - 1/ωC)</div>
+              <div class="formula-item">Apparent Power: S = V·I* (complex)</div>
+              <div class="formula-item">Real Power: P = |S|·cos(φ) Watts</div>
+              <div class="formula-item">Reactive Power: Q = |S|·sin(φ) VAR</div>
+              <div class="formula-item">Power Factor: pf = cos(φ) = P/|S|</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK 3 PLANNER -->
+    <div class="page" id="page-week3">
+      <div class="page-header">
+        <h1>📅 Week 3 — Linear Algebra + Laplace Transform</h1>
+        <p>Month 1, Week 3 · Matrices + Transforms for Circuit Analysis</p>
+      </div>
+      <div class="week-overview">
+        <div class="week-goal">🎯 Week Goal: Matrix methods for circuits + Introduction to Laplace Transform</div>
+      </div>
+      <div class="days-container">
+        <div class="day-card" onclick="toggleDay('d3-1')">
+          <div class="day-header">
+            <div class="day-num" style="background:#10b981">Day 15</div>
+            <div class="day-title">Linear Algebra — Matrices for Circuit Mesh Analysis</div>
+            <div class="day-tag">Mathematics</div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="day-body" id="d3-1">
+            <div class="concept-box">
+              <div class="concept-title">💡 Matrices in Circuit Analysis</div>
+              <div class="concept-text">When you have a circuit with 5 mesh currents and 5 equations — solving by hand is tedious. Matrix form [Z][I] = [V] lets you solve ALL currents at once using Cramer's rule or matrix inversion. Used in power systems with hundreds of nodes!</div>
+            </div>
+            <div class="formula-box">
+              <div class="formula-title">🔑 Key Matrix Concepts</div>
+              <div class="formula-item">Matrix addition, subtraction, multiplication</div>
+              <div class="formula-item">Determinant (2×2 and 3×3)</div>
+              <div class="formula-item">Matrix inverse: A⁻¹</div>
+              <div class="formula-item">Cramer's Rule for solving [A][x] = [b]</div>
+              <div class="formula-item">Mesh Analysis: [Z][I] = [V]</div>
+              <div class="formula-item">Node Analysis: [Y][V] = [I]</div>
+            </div>
+          </div>
+        </div>
+        <div class="day-card" onclick="toggleDay('d3-2')">
+          <div class="day-header">
+            <div class="day-num" style="background:#f59e0b">Day 16</div>
+            <div class="day-title">Laplace Transform — Solving Circuit Transients Elegantly</div>
+            <div class="day-tag">Transforms</div>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="day-body" id="d3-2">
+            <div class="concept-box">
+              <div class="concept-title">💡 Why Laplace for EEE?</div>
+              <div class="concept-text">Differential equations are hard. Laplace converts them to ALGEBRAIC equations! L{di/dt} = sI(s). An inductor becomes sL in s-domain. Solve algebraically, then take inverse Laplace. Essential for Control Systems, Signals & Systems, Filter Design.</div>
+            </div>
+            <div class="formula-box">
+              <div class="formula-title">🔑 Laplace Transform Pairs</div>
+              <div class="formula-item">L{δ(t)} = 1 (Impulse)</div>
+              <div class="formula-item">L{u(t)} = 1/s (Unit step)</div>
+              <div class="formula-item">L{e^(-at)} = 1/(s+a)</div>
+              <div class="formula-item">L{sin(ωt)} = ω/(s²+ω²)</div>
+              <div class="formula-item">L{cos(ωt)} = s/(s²+ω²)</div>
+              <div class="formula-item">L{d/dt f(t)} = sF(s) - f(0)</div>
+              <div class="formula-item">L{∫f dt} = F(s)/s</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAILY TEMPLATE -->
+    <div class="page" id="page-dailytemplate">
+      <div class="page-header">
+        <h1>🗓️ Daily Study Template</h1>
+        <p>Use this structure every single day for maximum retention</p>
+      </div>
+      <div class="template-card">
+        <div class="template-section" style="--c:#7c3aed">
+          <div class="template-title">⏰ HOUR 1: THEORY (0–60 min)</div>
+          <div class="template-blocks">
+            <div class="tb">
+              <div class="tb-time">0–20 min</div>
+              <div class="tb-task">📖 Revision of yesterday's topic (flashcards or notes)</div>
+            </div>
+            <div class="tb">
+              <div class="tb-time">20–50 min</div>
+              <div class="tb-task">🎯 Study new concept: Read → Watch → Understand → Explain to yourself</div>
+            </div>
+            <div class="tb">
+              <div class="tb-time">50–60 min</div>
+              <div class="tb-task">✏️ Make structured notes: Formula + Intuition + EEE application</div>
+            </div>
+          </div>
+        </div>
+        <div class="template-section" style="--c:#06b6d4">
+          <div class="template-title">⏰ HOUR 2: PRACTICE (60–120 min)</div>
+          <div class="template-blocks">
+            <div class="tb">
+              <div class="tb-time">60–80 min</div>
+              <div class="tb-task">📐 Study 2-3 solved examples from textbook carefully</div>
+            </div>
+            <div class="tb">
+              <div class="tb-time">80–110 min</div>
+              <div class="tb-task">🔢 Solve 5-8 problems independently (no peeking)</div>
+            </div>
+            <div class="tb">
+              <div class="tb-time">110–120 min</div>
+              <div class="tb-task">✅ Check solutions, identify mistakes, re-do wrong ones</div>
+            </div>
+          </div>
+        </div>
+        <div class="template-section" style="--c:#10b981">
+          <div class="template-title">⏰ HOUR 3: IMPLEMENTATION (120–180 min)</div>
+          <div class="template-blocks">
+            <div class="tb">
+              <div class="tb-time">120–150 min</div>
+              <div class="tb-task">💻 Simulate / Code / Lab task related to today's topic</div>
+            </div>
+            <div class="tb">
+              <div class="tb-time">150–165 min</div>
+              <div class="tb-task">🧠 Quiz yourself: 5 questions from today's content</div>
+            </div>
+            <div class="tb">
+              <div class="tb-time">165–180 min</div>
+              <div class="tb-task">📝 Write tomorrow's plan. Rate today 1-10. Update GitHub if applicable</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS PAGE -->
+    <div class="page" id="page-projects">
+      <div class="page-header">
+        <h1>🔨 Complete Project Roadmap</h1>
+        <p>Semester-by-semester project evolution — from LED to industry-level systems</p>
+      </div>
+
+      <div class="project-timeline">
+        <div class="pt-semester">
+          <div class="pts-header" style="--c:#10b981">
+            <span>🟢 Semester 1-2 — Beginner Projects</span>
+          </div>
+          <div class="pts-projects">
+            <div class="pt-proj">
+              <div class="ptp-name">Circuit Calculator (C)</div>
+              <div class="ptp-skills">C programming · Math functions · CLI interface</div>
+              <div class="ptp-outcome">GitHub project #1 · Demonstrates C proficiency</div>
+            </div>
+            <div class="pt-proj">
+              <div class="ptp-name">LTspice Circuit Library</div>
+              <div class="ptp-skills">LTspice · KVL/KCL · AC/DC circuits · Network theorems</div>
+              <div class="ptp-outcome">10 simulated circuits with analysis reports</div>
+            </div>
+            <div class="pt-proj">
+              <div class="ptp-name">BJT Amplifier Design</div>
+              <div class="ptp-skills">Analog Electronics · Biasing · Gain calculation · Multisim</div>
+              <div class="ptp-outcome">Designed + simulated + analyzed</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-semester">
+          <div class="pts-header" style="--c:#06b6d4">
+            <span>🔵 Semester 3-4 — Intermediate Projects</span>
+          </div>
+          <div class="pts-projects">
+            <div class="pt-proj">
+              <div class="ptp-name">Arduino Smart Home System</div>
+              <div class="ptp-skills">Arduino · Sensors · LCD · Relays · C++ · Serial comm</div>
+              <div class="ptp-outcome">Controls lights/fan based on sensor input</div>
+            </div>
+            <div class="pt-proj">
+              <div class="ptp-name">4-bit ALU in Verilog</div>
+              <div class="ptp-skills">Verilog · ModelSim · Boolean logic · Testbench</div>
+              <div class="ptp-outcome">Synthesized and verified ALU design</div>
+            </div>
+            <div class="pt-proj">
+              <div class="ptp-name">DC Motor Speed Controller</div>
+              <div class="ptp-skills">Power Electronics · PWM · H-Bridge · Arduino · PID basics</div>
+              <div class="ptp-outcome">Closed-loop speed control system</div>
+            </div>
+            <div class="pt-proj">
+              <div class="ptp-name">IoT Weather Dashboard</div>
+              <div class="ptp-skills">ESP32 · MQTT · Node-RED · WiFi · DHT22 · BMP280</div>
+              <div class="ptp-outcome">Live weather data on web dashboard</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-semester">
+          <div class="pts-header" style="--c:#f59e0b">
+            <span>🟡 Semester 5-6 — Advanced Projects</span>
+          </div>
+          <div class="pts-projects">
+            <div class="pt-proj">
+              <div class="ptp-name">BLDC Motor Controller (FOC)</div>
+              <div class="ptp-skills">STM32 · FOC algorithm · Hall sensors · Gate drivers · Power electronics</div>
+              <div class="ptp-outcome">Efficient EV-grade motor control implementation</div>
+            </div>
+            <div class="pt-proj">
+              <div class="ptp-name">UART/I2C/SPI Controller in Verilog on FPGA</div>
+              <div class="ptp-skills">Verilog · Vivado · FPGA · Protocol design · STA</div>
+              <div class="ptp-outcome">Working protocol on Artix-7 FPGA</div>
+            </div>
+            <div class="pt-proj">
+              <div class="ptp-name">Battery Management System (BMS)</div>
+              <div class="ptp-skills">Cell monitoring · SOC estimation · CAN · STM32 · Protection</div>
+              <div class="ptp-outcome">Complete BMS for 4-cell Li-ion pack</div>
+            </div>
+            <div class="pt-proj">
+              <div class="ptp-name">Solar MPPT Charge Controller</div>
+              <div class="ptp-skills">MPPT algorithm · DC-DC converter · Solar PV · Arduino · ADC</div>
+              <div class="ptp-outcome">Perturb & Observe MPPT working prototype</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-semester">
+          <div class="pts-header" style="--c:#ef4444">
+            <span>🔴 Semester 7-8 — Industry-Level Capstone</span>
+          </div>
+          <div class="pts-projects">
+            <div class="pt-proj">
+              <div class="ptp-name">Complete EV Powertrain Simulator</div>
+              <div class="ptp-skills">MATLAB/Simulink · BMS · Motor drive · Regenerative braking · Battery model</div>
+              <div class="ptp-outcome">Research-grade EV system simulation</div>
+            </div>
+            <div class="pt-proj">
+              <div class="ptp-name">RISC-V Processor on FPGA</div>
+              <div class="ptp-skills">Verilog · RISC-V ISA · Pipeline · Memory · Vivado · OpenLane</div>
+              <div class="ptp-outcome">5-stage pipelined processor running programs</div>
+            </div>
+            <div class="pt-proj">
+              <div class="ptp-name">Industrial IoT (IIoT) Gateway</div>
+              <div class="ptp-skills">Modbus · MQTT · AWS IoT · STM32 · Python · Dashboard</div>
+              <div class="ptp-outcome">Real industrial sensor monitoring system</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLACEMENT PAGE -->
+    <div class="page" id="page-placement">
+      <div class="page-header">
+        <h1>💼 Placement Preparation Guide</h1>
+        <p>Complete strategy for campus placements + off-campus opportunities</p>
+      </div>
+
+      <div class="placement-grid">
+        <div class="place-card" onclick="toggleSubject('place-tech')">
+          <div class="subject-header" style="--c:#7c3aed">
+            <span>🔧 Technical Interview Prep</span>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="subject-body" id="place-tech">
+            <div class="interview-section">
+              <div class="int-title">Core EEE Interview Questions (with Answers)</div>
+              <div class="qna-list">
+                <div class="qna-item">
+                  <div class="qna-q">Q: Explain the difference between KVL and KCL?</div>
+                  <div class="qna-a">A: KVL (Kirchhoff's Voltage Law): Sum of voltages around any closed loop = 0. Based on conservation of energy. KCL (Kirchhoff's Current Law): Sum of currents at any node = 0. Based on conservation of charge. KVL governs loops; KCL governs nodes.</div>
+                </div>
+                <div class="qna-item">
+                  <div class="qna-q">Q: What is the difference between a transformer and an inductor?</div>
+                  <div class="qna-a">A: Both work on electromagnetic induction. An inductor stores energy in magnetic field (single winding). A transformer transfers energy between two or more windings using mutual inductance — it can step voltage up/down. Transformer operates in AC only; inductor works in both AC and DC transients.</div>
+                </div>
+                <div class="qna-item">
+                  <div class="qna-q">Q: What is power factor and why does it matter?</div>
+                  <div class="qna-a">A: Power factor = cos(φ) = ratio of real power (kW) to apparent power (kVA). Ranges from 0 to 1. Low PF means equipment draws more current for same useful work → higher I²R losses in cables → higher electricity bills → overloaded equipment. Industries must maintain PF > 0.95 to avoid penalty charges.</div>
+                </div>
+                <div class="qna-item">
+                  <div class="qna-q">Q: Explain setup and hold time in digital circuits?</div>
+                  <div class="qna-a">A: Setup time: Data must be stable BEFORE clock edge for specified time. Hold time: Data must remain stable AFTER clock edge for specified time. Violations cause metastability → circuit may output random value. Setup violations fixed by: reducing logic depth, lower frequency. Hold violations fixed by: adding delay buffers.</div>
+                </div>
+                <div class="qna-item">
+                  <div class="qna-q">Q: What is the difference between RISC and CISC?</div>
+                  <div class="qna-a">A: RISC (Reduced Instruction Set Computer): Simple, fixed-length instructions, load/store architecture, more registers, easier pipelining. Examples: ARM, MIPS, RISC-V. CISC (Complex Instruction Set): Complex variable-length instructions, one instruction can do multiple operations, less registers. Example: x86. Modern ARM processors (in your phone) are RISC.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="place-card" onclick="toggleSubject('place-companies')">
+          <div class="subject-header" style="--c:#06b6d4">
+            <span>🏢 Top Companies for EEE Students</span>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="subject-body" id="place-companies">
+            <div class="company-grid">
+              <div class="company-category">
+                <div class="cc-title" style="color:#7c3aed">Core EEE</div>
+                <div class="company-list">
+                  <div class="company-item">⚡ NTPC, BHEL, PGCIL (Power)</div>
+                  <div class="company-item">🔌 Siemens, ABB, Schneider Electric</div>
+                  <div class="company-item">🏭 L&T, TATA Power, Adani</div>
+                  <div class="company-item">🚗 Mahindra Electric, TATA Motors EV</div>
+                </div>
+              </div>
+              <div class="company-category">
+                <div class="cc-title" style="color:#06b6d4">Semiconductor/VLSI</div>
+                <div class="company-list">
+                  <div class="company-item">💾 Intel, Qualcomm, Texas Instruments</div>
+                  <div class="company-item">🔬 TSMC, Samsung Semi, MediaTek</div>
+                  <div class="company-item">🇮🇳 Micron India, NXP, Renesas</div>
+                  <div class="company-item">🌟 Cadence, Synopsys (EDA tools)</div>
+                </div>
+              </div>
+              <div class="company-category">
+                <div class="cc-title" style="color:#10b981">Embedded/IoT</div>
+                <div class="company-list">
+                  <div class="company-item">🤖 Bosch, Continental, Harman</div>
+                  <div class="company-item">📡 Honeywell, Emerson, Rockwell</div>
+                  <div class="company-item">🌐 Cisco, Ericsson, Nokia</div>
+                  <div class="company-item">🏠 Samsung R&D, LG Electronics</div>
+                </div>
+              </div>
+              <div class="company-category">
+                <div class="cc-title" style="color:#f59e0b">Software (EEE eligible)</div>
+                <div class="company-list">
+                  <div class="company-item">💻 TCS, Infosys, Wipro (IT)</div>
+                  <div class="company-item">🚀 Accenture, Capgemini, HCL</div>
+                  <div class="company-item">📊 Amazon, Microsoft (with coding skills)</div>
+                  <div class="company-item">🔧 National Instruments, MathWorks</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="place-card" onclick="toggleSubject('place-resume')">
+          <div class="subject-header" style="--c:#10b981">
+            <span>📄 Resume Building for EEE</span>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="subject-body" id="place-resume">
+            <div class="resume-sections">
+              <div class="resume-section">
+                <div class="rs-title">✅ Essential Resume Sections</div>
+                <div class="rs-items">
+                  <div class="rs-item">
+                    <div class="rs-name">Technical Skills</div>
+                    <div class="rs-desc">Languages: C, C++, Python, Verilog · Tools: MATLAB, LTspice, Vivado, Arduino IDE, KiCad · Protocols: UART, SPI, I2C, CAN</div>
+                  </div>
+                  <div class="rs-item">
+                    <div class="rs-name">Projects (Most Important!)</div>
+                    <div class="rs-desc">List 3-4 substantial projects. Format: "Designed [what] using [tools] that achieved [measurable result]"</div>
+                  </div>
+                  <div class="rs-item">
+                    <div class="rs-name">Certifications</div>
+                    <div class="rs-desc">NPTEL courses, Coursera specializations, Texas Instruments training, IEEE student membership</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GATE PAGE -->
+    <div class="page" id="page-gate">
+      <div class="page-header">
+        <h1>📝 GATE Preparation Strategy</h1>
+        <p>EE paper complete preparation guide with subject-wise weightage</p>
+      </div>
+
+      <div class="gate-weightage">
+        <div class="section-title">📊 GATE EE Subject Weightage (Average)</div>
+        <div class="weightage-bars">
+          <div class="wb-item">
+            <div class="wb-subject">Networks & Circuits</div>
+            <div class="wb-bar"><div class="wb-fill" style="width:15%;background:#7c3aed"></div></div>
+            <div class="wb-pct">15%</div>
+          </div>
+          <div class="wb-item">
+            <div class="wb-subject">Electrical Machines</div>
+            <div class="wb-bar"><div class="wb-fill" style="width:14%;background:#06b6d4"></div></div>
+            <div class="wb-pct">14%</div>
+          </div>
+          <div class="wb-item">
+            <div class="wb-subject">Power Systems</div>
+            <div class="wb-bar"><div class="wb-fill" style="width:13%;background:#10b981"></div></div>
+            <div class="wb-pct">13%</div>
+          </div>
+          <div class="wb-item">
+            <div class="wb-subject">Control Systems</div>
+            <div class="wb-bar"><div class="wb-fill" style="width:10%;background:#f59e0b"></div></div>
+            <div class="wb-pct">10%</div>
+          </div>
+          <div class="wb-item">
+            <div class="wb-subject">Power Electronics</div>
+            <div class="wb-bar"><div class="wb-fill" style="width:8%;background:#ef4444"></div></div>
+            <div class="wb-pct">8%</div>
+          </div>
+          <div class="wb-item">
+            <div class="wb-subject">Analog Electronics</div>
+            <div class="wb-bar"><div class="wb-fill" style="width:8%;background:#8b5cf6"></div></div>
+            <div class="wb-pct">8%</div>
+          </div>
+          <div class="wb-item">
+            <div class="wb-subject">Signals & Systems</div>
+            <div class="wb-bar"><div class="wb-fill" style="width:7%;background:#14b8a6"></div></div>
+            <div class="wb-pct">7%</div>
+          </div>
+          <div class="wb-item">
+            <div class="wb-subject">Engineering Mathematics</div>
+            <div class="wb-bar"><div class="wb-fill" style="width:13%;background:#f97316"></div></div>
+            <div class="wb-pct">13%</div>
+          </div>
+          <div class="wb-item">
+            <div class="wb-subject">General Aptitude</div>
+            <div class="wb-bar"><div class="wb-fill" style="width:15%;background:#84cc16"></div></div>
+            <div class="wb-pct">15%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">📚 GATE Recommended Books</div>
+      <div class="gate-books">
+        <div class="gate-book">
+          <div class="gb-subject">Networks</div>
+          <div class="gb-book">Hayt & Kemmerly — Engineering Circuit Analysis</div>
+        </div>
+        <div class="gate-book">
+          <div class="gb-subject">Machines</div>
+          <div class="gb-book">Nagrath & Kothari — Electric Machines</div>
+        </div>
+        <div class="gate-book">
+          <div class="gb-subject">Power Systems</div>
+          <div class="gb-book">Stevenson — Power System Analysis</div>
+        </div>
+        <div class="gate-book">
+          <div class="gb-subject">Control Systems</div>
+          <div class="gb-book">Nagrath & Gopal — Control Systems Engineering</div>
+        </div>
+        <div class="gate-book">
+          <div class="gb-subject">Electronics</div>
+          <div class="gb-book">Sedra & Smith — Microelectronic Circuits</div>
+        </div>
+        <div class="gate-book">
+          <div class="gb-subject">Mathematics</div>
+          <div class="gb-book">B.S. Grewal — Higher Engineering Mathematics</div>
+        </div>
+        <div class="gate-book">
+          <div class="gb-subject">Signals</div>
+          <div class="gb-book">Oppenheim & Willsky — Signals & Systems</div>
+        </div>
+        <div class="gate-book">
+          <div class="gb-subject">Practice</div>
+          <div class="gb-book">Made Easy / ACE Academy — GATE Previous Years</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HABITS PAGE -->
+    <div class="page" id="page-habits">
+      <div class="page-header">
+        <h1>✅ Habit Tracker & Productivity System</h1>
+        <p>The consistency system that makes the difference between success and failure</p>
+      </div>
+
+      <div class="habits-grid">
+        <div class="habit-tracker">
+          <div class="ht-title">📊 Weekly Habit Tracker</div>
+          <div class="habit-table">
+            <div class="habit-row header">
+              <div class="habit-name">Habit</div>
+              <div class="habit-days">
+                <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+              </div>
+            </div>
+            <div class="habit-row">
+              <div class="habit-name">3hr Study Session</div>
+              <div class="habit-days">
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+              </div>
+            </div>
+            <div class="habit-row">
+              <div class="habit-name">Solve 5 Problems</div>
+              <div class="habit-days">
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+              </div>
+            </div>
+            <div class="habit-row">
+              <div class="habit-name">Simulate / Code</div>
+              <div class="habit-days">
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+              </div>
+            </div>
+            <div class="habit-row">
+              <div class="habit-name">Update Notes</div>
+              <div class="habit-days">
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+              </div>
+            </div>
+            <div class="habit-row">
+              <div class="habit-name">GitHub Commit</div>
+              <div class="habit-days">
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+              </div>
+            </div>
+            <div class="habit-row">
+              <div class="habit-name">Read 1 Article/Paper</div>
+              <div class="habit-days">
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+                <span class="hd" onclick="toggleHabit(this)">○</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="burnout-card">
+          <div class="bo-title">🔋 Burnout Prevention System</div>
+          <div class="bo-rules">
+            <div class="bo-rule" style="--c:#10b981">
+              <div class="bo-icon">😴</div>
+              <div class="bo-text">
+                <div class="bo-name">Sleep Rule</div>
+                <div class="bo-desc">Never sacrifice sleep for study. 7-8 hours minimum. Sleep consolidates memory — studying without sleep is counterproductive.</div>
+              </div>
+            </div>
+            <div class="bo-rule" style="--c:#06b6d4">
+              <div class="bo-icon">🏃</div>
+              <div class="bo-text">
+                <div class="bo-name">Movement Rule</div>
+                <div class="bo-desc">30 min physical activity daily. Walk, exercise, sports. Blood flow to brain improves focus and retention by 20%.</div>
+              </div>
+            </div>
+            <div class="bo-rule" style="--c:#7c3aed">
+              <div class="bo-icon">📴</div>
+              <div class="bo-text">
+                <div class="bo-name">Digital Detox</div>
+                <div class="bo-desc">One full day off per week (Sunday). No engineering study. Recharge completely. Consistency beats intensity.</div>
+              </div>
+            </div>
+            <div class="bo-rule" style="--c:#f59e0b">
+              <div class="bo-icon">🎯</div>
+              <div class="bo-text">
+                <div class="bo-name">Win Tracking</div>
+                <div class="bo-desc">Write 3 wins every evening (however small). "Understood Thevenin today" is a win. Positive momentum compounds.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESOURCES PAGE -->
+    <div class="page" id="page-resources">
+      <div class="page-header">
+        <h1>📚 Master Resources Library</h1>
+        <p>Every book, video, tool, and platform you need — organized by subject</p>
+      </div>
+
+      <div class="resources-grid">
+        <div class="res-category" onclick="toggleSubject('res-yt')">
+          <div class="subject-header" style="--c:#ef4444">
+            <span>🎥 YouTube Channels</span>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="subject-body" id="res-yt">
+            <div class="res-list">
+              <div class="res-item"><div class="ri-name">3Blue1Brown</div><div class="ri-desc">Math visualization — calculus, linear algebra, Fourier — BEST for intuition</div></div>
+              <div class="res-item"><div class="ri-name">The Engineering Mindset</div><div class="ri-desc">Electrical fundamentals explained visually and practically</div></div>
+              <div class="res-item"><div class="ri-name">NPTEL (IIT Professors)</div><div class="ri-desc">Full semester courses: Circuits, Machines, Control, Power Systems, Signals</div></div>
+              <div class="res-item"><div class="ri-name">Neso Academy</div><div class="ri-desc">Digital Electronics, Signals, Networks — very clear explanations</div></div>
+              <div class="res-item"><div class="ri-name">EEVblog</div><div class="ri-desc">Practical electronics, oscilloscopes, debugging, industry perspective</div></div>
+              <div class="res-item"><div class="ri-name">Phil's Lab</div><div class="ri-desc">Embedded systems, PCB design, STM32, DSP — excellent practical content</div></div>
+              <div class="res-item"><div class="ri-name">Ben Eater</div><div class="ri-desc">Build a computer from scratch — incredible for understanding digital systems</div></div>
+              <div class="res-item"><div class="ri-name">Andreas Spiess</div><div class="ri-desc">IoT, ESP32, LoRa, smart home — hands-on maker content</div></div>
+              <div class="res-item"><div class="ri-name">VLSI Expert (Srikanth)</div><div class="ri-desc">VLSI, Verilog, timing analysis — India's best VLSI YouTube channel</div></div>
+              <div class="res-item"><div class="ri-name">Power Electronics Guy</div><div class="ri-desc">Converters, inverters, motor drives — explained from first principles</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="res-category" onclick="toggleSubject('res-books')">
+          <div class="subject-header" style="--c:#7c3aed">
+            <span>📖 Essential Textbooks</span>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="subject-body" id="res-books">
+            <div class="res-list">
+              <div class="res-item"><div class="ri-name">Engineering Circuit Analysis — Hayt & Kemmerly</div><div class="ri-desc">Best circuits textbook. Clear examples, GATE relevant, comprehensive.</div></div>
+              <div class="res-item"><div class="ri-name">Microelectronic Circuits — Sedra & Smith</div><div class="ri-desc">The bible of analog electronics. BJT, MOSFET, OpAmps, filters.</div></div>
+              <div class="res-item"><div class="ri-name">Digital Design — Morris Mano</div><div class="ri-desc">Complete digital electronics. Boolean, Karnaugh, flip-flops, FSMs.</div></div>
+              <div class="res-item"><div class="ri-name">Electric Machines — Nagrath & Kothari</div><div class="ri-desc">Standard Indian textbook for transformers, DC machines, induction motors.</div></div>
+              <div class="res-item"><div class="ri-name">Power System Analysis — Stevenson & Grainger</div><div class="ri-desc">Transmission lines, load flow, faults — comprehensive power systems.</div></div>
+              <div class="res-item"><div class="ri-name">Control Systems Engineering — Nagrath & Gopal</div><div class="ri-desc">Transfer functions, Bode plots, root locus — essential for GATE.</div></div>
+              <div class="res-item"><div class="ri-name">Signals & Systems — Oppenheim & Willsky</div><div class="ri-desc">The classic. LTI systems, Fourier, Laplace, Z-transform.</div></div>
+              <div class="res-item"><div class="ri-name">Power Electronics — Mohan, Undeland & Robbins</div><div class="ri-desc">Converters, inverters, motor drives, complete coverage.</div></div>
+              <div class="res-item"><div class="ri-name">CMOS VLSI Design — Weste & Harris</div><div class="ri-desc">Standard VLSI textbook. CMOS, timing, layout, design flow.</div></div>
+              <div class="res-item"><div class="ri-name">Making Embedded Systems — Elecia White</div><div class="ri-desc">Practical embedded systems patterns. Architecture, firmware, debugging.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="res-category" onclick="toggleSubject('res-online')">
+          <div class="subject-header" style="--c:#10b981">
+            <span>🌐 Online Platforms & Certifications</span>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="subject-body" id="res-online">
+            <div class="res-list">
+              <div class="res-item"><div class="ri-name">NPTEL (swayam.gov.in)</div><div class="ri-desc">FREE IIT professor courses with certificates. Complete GATE-relevant EEE courses. Highly recommended!</div></div>
+              <div class="res-item"><div class="ri-name">Coursera — Johns Hopkins / TU Delft</div><div class="ri-desc">Solar Energy, Power Electronics, Embedded Systems specializations</div></div>
+              <div class="res-item"><div class="ri-name">edX — MIT / Georgia Tech</div><div class="ri-desc">Circuits & Electronics (6.002x), Control Systems, DSP courses</div></div>
+              <div class="res-item"><div class="ri-name">Texas Instruments Training</div><div class="ri-desc">Free TI training on power management, microcontrollers, analog design</div></div>
+              <div class="res-item"><div class="ri-name">Xilinx/AMD Learning Center</div><div class="ri-desc">Free FPGA courses, Vivado training, HDL certification paths</div></div>
+              <div class="res-item"><div class="ri-name">HackerRank (C / Problem Solving)</div><div class="ri-desc">Practice C programming and aptitude for placement interviews</div></div>
+              <div class="res-item"><div class="ri-name">LeetCode (for SW-oriented placements)</div><div class="ri-desc">Coding practice for companies like Amazon, Microsoft, TCS Digital</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="res-category" onclick="toggleSubject('res-github')">
+          <div class="subject-header" style="--c:#f59e0b">
+            <span>🐙 GitHub Repositories to Follow</span>
+            <span class="expand-icon">▼</span>
+          </div>
+          <div class="subject-body" id="res-github">
+            <div class="res-list">
+              <div class="res-item"><div class="ri-name">lowRISC/ibex</div><div class="ri-desc">Open-source RISC-V processor in SystemVerilog. Study real RTL design.</div></div>
+              <div class="res-item"><div class="ri-name">The-OpenROAD-Project/OpenLane</div><div class="ri-desc">Open-source ASIC design flow. From Verilog to GDSII for free!</div></div>
+              <div class="res-item"><div class="ri-name">espressif/esp-idf</div><div class="ri-desc">Official ESP32 IoT Development Framework. Learn production-quality embedded code.</div></div>
+              <div class="res-item"><div class="ri-name">FreeRTOS/FreeRTOS-Kernel</div><div class="ri-desc">The FreeRTOS kernel source. Read to understand RTOS internals.</div></div>
+              <div class="res-item"><div class="ri-name">STMicroelectronics/STM32CubeF4</div><div class="ri-desc">STM32 HAL library. Learn professional embedded firmware structure.</div></div>
+              <div class="res-item"><div class="ri-name">m-labs/migen</div><div class="ri-desc">Python-based hardware description. Modern FPGA development approach.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMUNITY PAGE -->
+    <div class="page" id="page-community">
+      <div class="page-header">
+        <h1>👥 Communities & Networking</h1>
+        <p>Connect, learn, and grow with the global EEE engineering community</p>
+      </div>
+
+      <div class="community-grid">
+        <div class="comm-card" style="--c:#5865f2">
+          <div class="comm-icon">💬</div>
+          <div class="comm-platform">Discord Servers</div>
+          <div class="comm-list">
+            <div class="comm-item">⚡ EEE Students Community</div>
+            <div class="comm-item">🤖 Embedded Systems Discord</div>
+            <div class="comm-item">💾 VLSI/Chip Design Discord</div>
+            <div class="comm-item">🌐 r/embedded Discord</div>
+            <div class="comm-item">🐍 Python for Engineers</div>
+          </div>
+        </div>
+        <div class="comm-card" style="--c:#ff4500">
+          <div class="comm-icon">🔴</div>
+          <div class="comm-platform">Reddit Communities</div>
+          <div class="comm-list">
+            <div class="comm-item">r/ElectricalEngineering</div>
+            <div class="comm-item">r/embedded</div>
+            <div class="comm-item">r/FPGA</div>
+            <div class="comm-item">r/ECE (Electrical/Computer Eng)</div>
+            <div class="comm-item">r/electronics</div>
+            <div class="comm-item">r/GATEpreparation</div>
+          </div>
+        </div>
+        <div class="comm-card" style="--c:#0a66c2">
+          <div class="comm-icon">💼</div>
+          <div class="comm-platform">LinkedIn Strategy</div>
+          <div class="comm-list">
+            <div class="comm-item">Post weekly project updates</div>
+            <div class="comm-item">Connect with VLSI/Embedded engineers</div>
+            <div class="comm-item">Follow: Texas Instruments, Qualcomm, ISRO</div>
+            <div class="comm-item">Share simulation screenshots</div>
+            <div class="comm-item">Write about what you're learning</div>
+          </div>
+        </div>
+        <div class="comm-card" style="--c:#00629b">
+          <div class="comm-icon">📰</div>
+          <div class="comm-platform">IEEE Resources</div>
+          <div class="comm-list">
+            <div class="comm-item">IEEE Student Membership (discounted)</div>
+            <div class="comm-item">IEEE Xplore — Research papers</div>
+            <div class="comm-item">IEEE Spectrum — Latest tech news</div>
+            <div class="comm-item">IEEE Student Branch (your college)</div>
+            <div class="comm-item">IEEE Xtreme Programming Contest</div>
+          </div>
+        </div>
+        <div class="comm-card" style="--c:#10b981">
+          <div class="comm-icon">🏆</div>
+          <div class="comm-platform">Hackathons & Competitions</div>
+          <div class="comm-list">
+            <div class="comm-item">Smart India Hackathon (SIH)</div>
+            <div class="comm-item">TI India Analog Design Contest</div>
+            <div class="comm-item">Xilinx FPGA Design Contest</div>
+            <div class="comm-item">Arduino Day Projects</div>
+            <div class="comm-item">IIT Techfests (Shaastra, Techkriti)</div>
+          </div>
+        </div>
+        <div class="comm-card" style="--c:#f59e0b">
+          <div class="comm-icon">🌍</div>
+          <div class="comm-platform">Forums & Blogs</div>
+          <div class="comm-list">
+            <div class="comm-item">Electronics Stack Exchange</div>
+            <div class="comm-item">EEWeb.com</div>
+            <div class="comm-item">All About Circuits Forum</div>
+            <div class="comm-item">Hackaday.io (share projects)</div>
+            <div class="comm-item">Instructables (document projects)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OTHER PAGES (SEM2-8, IoT, EV, Power, Renewable, etc.) -->
+    <div class="page" id="page-sem2">
+      <div class="page-header">
+        <h1>📗 Semester 2 — Circuit Theory + Electronics</h1>
+        <p>Month 7–12 | Master circuit analysis and analog electronics</p>
+      </div>
+      <div class="coming-soon">
+        <div class="cs-icon">🔧</div>
+        <div class="cs-title">Detailed Content</div>
+        <div class="cs-desc">This section covers: AC Circuit Analysis · Network Theorems · BJT & FET Amplifiers · Op-Amp Circuits · Digital Logic · Electromagnetic Fields · Differential Equations for Circuits</div>
+        <div class="cs-hint">Navigate to Week 2 and Week 3 in the Daily Planner section for detailed day-by-day content for this period.</div>
+      </div>
+    </div>
+
+    <div class="page" id="page-sem3">
+      <div class="page-header">
+        <h1>📙 Semester 3 — Machines + Signals + Measurements</h1>
+        <p>Month 13–18 | Core EEE electrical machines and signal processing</p>
+      </div>
+      <div class="coming-soon">
+        <div class="cs-icon">⚡</div>
+        <div class="cs-title">Core EEE Territory</div>
+        <div class="cs-desc">This semester covers: Transformers (ideal, practical, equivalent circuit) · DC Machines (generators & motors) · Signals & Systems (LTI, Fourier, Laplace) · Measurements & Instrumentation · Advanced C Programming</div>
+      </div>
+    </div>
+
+    <div class="page" id="page-sem4">
+      <div class="page-header"><h1>📕 Semester 4</h1><p>Month 19–24 | Induction Motors + Power Systems + Control Introduction</p></div>
+      <div class="coming-soon"><div class="cs-icon">🔌</div><div class="cs-title">Power & Control Foundation</div><div class="cs-desc">Induction Motors · Synchronous Machines · Power System Fundamentals · Introduction to Control Systems · Power Electronics Basics · Microprocessors</div></div>
+    </div>
+
+    <div class="page" id="page-sem5">
+      <div class="page-header"><h1>🔵 Semester 5</h1><p>Month 25–30 | Advanced Control + Power Electronics + DSP</p></div>
+      <div class="coming-soon"><div class="cs-icon">🔬</div><div class="cs-title">Advanced Engineering</div><div class="cs-desc">Control Systems (Bode, Root Locus, State Space) · Power Electronics (Converters, Inverters) · DSP (DFT, FFT, FIR/IIR Filters) · Embedded Systems Deep Dive · VLSI Introduction</div></div>
+    </div>
+
+    <div class="page" id="page-sem6">
+      <div class="page-header"><h1>🟣 Semester 6</h1><p>Month 31–36 | Specialization + Advanced Projects</p></div>
+      <div class="coming-soon"><div class="cs-icon">🚀</div><div class="cs-title">Specialization Phase</div><div class="cs-desc">Choose your domain: Embedded/VLSI/Power/EV · Advanced Projects · Internship preparation · Research paper reading · Industry simulation projects</div></div>
+    </div>
+
+    <div class="page" id="page-sem7">
+      <div class="page-header"><h1>🟠 Semester 7</h1><p>Month 37–42 | Research + Advanced Industry Projects</p></div>
+      <div class="coming-soon"><div class="cs-icon">🔭</div><div class="cs-title">Research & Industry</div><div class="cs-desc">Final year project · Research methodology · Paper writing · Industry internship · Advanced GATE preparation · Company-specific preparation</div></div>
+    </div>
+
+    <div class="page" id="page-sem8">
+      <div class="page-header"><h1>🔴 Semester 8</h1><p>Month 43–48 | Placement + Graduation + Career Launch</p></div>
+      <div class="coming-soon"><div class="cs-icon">🎓</div><div class="cs-title">Career Launch</div><div class="cs-desc">Campus placements · GATE exam · Higher studies applications (MS/MTech/PhD) · Final project completion · Portfolio finalization · Job joining preparation</div></div>
+    </div>
+
+    <div class="page" id="page-iot">
+      <div class="page-header"><h1>🌐 IoT Systems</h1><p>Internet of Things — Complete engineering track</p></div>
+      <div class="coming-soon"><div class="cs-icon">🌐</div><div class="cs-title">IoT Engineering Track</div><div class="cs-desc">ESP32 · MQTT · Node-RED · AWS IoT · Azure IoT Hub · LoRa/LoRaWAN · BLE · Zigbee · Industrial IoT (IIoT) · Edge Computing · IoT Security · Complete projects covered in Embedded Systems section</div></div>
+    </div>
+
+    <div class="page" id="page-ev">
+      <div class="page-header"><h1>🚗 Electric Vehicles</h1><p>Complete EV engineering — from battery to drivetrain</p></div>
+      <div class="coming-soon"><div class="cs-icon">🔋</div><div class="cs-title">EV Engineering Track</div><div class="cs-desc">Li-ion Battery Technology · Battery Management Systems (BMS) · State of Charge (SOC) estimation · BLDC/PMSM Motor Drives · FOC Algorithm · Regenerative Braking · DC Fast Charging · Vehicle-to-Grid (V2G) · EV Simulation in MATLAB/Simulink</div></div>
+    </div>
+
+    <div class="page" id="page-power">
+      <div class="page-header"><h1>⚡ Power Electronics</h1><p>Converters, inverters, and motor drives</p></div>
+      <div class="coming-soon"><div class="cs-icon">⚡</div><div class="cs-title">Power Electronics Track</div><div class="cs-desc">Power Devices (SCR, MOSFET, IGBT, GaN) · Rectifiers · Buck/Boost/Buck-Boost Converters · Flyback Converter · Full-Bridge Inverter · SVPWM · PFC Circuits · Solar Inverters · Motor Drives · Simulation in MATLAB/Simulink and LTspice</div></div>
+    </div>
+
+    <div class="page" id="page-renewable">
+      <div class="page-header"><h1>🌱 Renewable Energy</h1><p>Solar, wind, and grid integration</p></div>
+      <div class="coming-soon"><div class="cs-icon">☀️</div><div class="cs-title">Renewable Energy Track</div><div class="cs-desc">Solar PV fundamentals · I-V characteristics · MPPT algorithms (P&O, INC) · Grid-Tied inverters · Wind turbine aerodynamics · DFIG/PMSG generators · Grid integration challenges · Energy storage systems · Microgrid design</div></div>
+    </div>
+
+    <div class="page" id="page-miniprojects">
+      <div class="page-header"><h1>⚙️ Mini Projects</h1><p>Beginner and intermediate hands-on projects</p></div>
+      <div class="coming-soon"><div class="cs-icon">⚙️</div><div class="cs-title">Mini Projects Collection</div><div class="cs-desc">Detailed guides for: LED patterns · Sensor interfacing · Motor control · LCD/OLED displays · Bluetooth communication · WiFi projects · Basic power supply design · Signal generator · Simple oscilloscope · More in Embedded Systems section</div></div>
+    </div>
+
+    <div class="page" id="page-advprojects">
+      <div class="page-header"><h1>🚀 Advanced Projects</h1><p>Industry-level engineering projects</p></div>
+      <div class="coming-soon"><div class="cs-icon">🚀</div><div class="cs-title">Advanced Projects Collection</div><div class="cs-desc">RISC-V Processor · BMS Design · MPPT Controller · FOC Motor Drive · IIoT Gateway · Smart Grid Monitor · FPGA-based oscilloscope · AI-powered fault detection · Full details in Projects Roadmap section</div></div>
+    </div>
+
+    <div class="page" id="page-interview">
+      <div class="page-header"><h1>🎤 Interview Guide</h1><p>Technical and HR interview preparation</p></div>
+      <div class="coming-soon"><div class="cs-icon">🎤</div><div class="cs-title">Interview Preparation</div><div class="cs-desc">300+ Technical interview Q&As · Subject-wise questions · HR interview preparation · Tell me about yourself template · Project explanation framework · Salary negotiation · Company research strategy · More in Placement section</div></div>
+    </div>
+
+    <div class="page" id="page-resume">
+      <div class="page-header"><h1>📄 Resume & LinkedIn</h1><p>Build a standout engineering profile</p></div>
+      <div class="coming-soon"><div class="cs-icon">📄</div><div class="cs-title">Profile Building Guide</div><div class="cs-desc">1-
